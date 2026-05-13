@@ -33,8 +33,8 @@ Para usar Pandora en tu computadora, asegúrate de cumplir con los requisitos b�
 **Pasos:**
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/Z4nzu/hackingtool.git
-cd hackingtool
+git clone https://github.com/TakizawaXD/Pandora.git
+cd Pandora
 
 # 2. Ejecutar el instalador automático
 sudo python3 install.py
@@ -62,8 +62,8 @@ pkg update && pkg upgrade -y
 pkg install python git curl wget -y
 
 # 3. Clonar el proyecto
-git clone https://github.com/Z4nzu/hackingtool.git
-cd hackingtool
+git clone https://github.com/TakizawaXD/Pandora.git
+cd Pandora
 
 # 4. Instalar librerías de Python
 pip install -r requirements.txt
