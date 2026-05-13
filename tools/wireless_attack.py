@@ -6,8 +6,8 @@ from core import HackingTool, HackingToolsCollection, console
 class WIFIPumpkin(HackingTool):
     TITLE = "WiFi-Pumpkin"
     DESCRIPTION = (
-        "The WiFi-Pumpkin is a rogue AP framework to easily create fake networks\n"
-        "while forwarding legitimate traffic to and from the unsuspecting target."
+        "WiFi-Pumpkin es un framework de punto de acceso falso para crear redes\n"
+        "ficticias mientras se redirige el tráfico legítimo hacia y desde el objetivo."
     )
     INSTALL_COMMANDS = [
         "sudo apt install -y libssl-dev libffi-dev build-essential python3-pyqt5",
@@ -24,9 +24,8 @@ class WIFIPumpkin(HackingTool):
 class pixiewps(HackingTool):
     TITLE = "pixiewps"
     DESCRIPTION = (
-        "Pixiewps is a tool written in C used to bruteforce offline the WPS pin\n"
-        "exploiting the low or non-existing entropy of some Access Points "
-        "(pixie dust attack)."
+        "Pixiewps es una herramienta escrita en C usada para crackear el pin WPS\n"
+        "fuera de línea explotando la baja o nula entropía de algunos puntos de acceso."
     )
     INSTALL_COMMANDS = [
         # Bug 29 fix: removed wget https://pastebin.com/... (insecure download from pastebin)
@@ -67,7 +66,7 @@ class BluePot(HackingTool):
 
 class Fluxion(HackingTool):
     TITLE = "Fluxion"
-    DESCRIPTION = "Fluxion is a remake of linset by vk496 with enhanced functionality."
+    DESCRIPTION = "Fluxion es un remake de linset por vk496 con funcionalidad mejorada."
     INSTALL_COMMANDS = [
         "git clone https://github.com/FluxionNetwork/fluxion.git",
         "cd fluxion && chmod +x fluxion.sh",
@@ -81,9 +80,8 @@ class Fluxion(HackingTool):
 class Wifiphisher(HackingTool):
     TITLE = "Wifiphisher"
     DESCRIPTION = (
-        "Wifiphisher is a rogue Access Point framework for conducting red team engagements\n"
-        "or Wi-Fi security testing. Easily achieve man-in-the-middle position against\n"
-        "wireless clients by performing targeted Wi-Fi association attacks."
+        "Wifiphisher es un framework de punto de acceso falso para realizar ataques de\n"
+        "equipo rojo o pruebas de seguridad Wi-Fi."
     )
     INSTALL_COMMANDS = [
         "git clone https://github.com/wifiphisher/wifiphisher.git",
@@ -97,7 +95,7 @@ class Wifiphisher(HackingTool):
 
 class Wifite(HackingTool):
     TITLE = "Wifite"
-    DESCRIPTION = "Wifite is an automated wireless attack tool."
+    DESCRIPTION = "Wifite es una herramienta de ataque inalámbrico automatizada."
     INSTALL_COMMANDS = [
         "git clone https://github.com/derv82/wifite2.git",
         "cd wifite2 && pip install --user .",
@@ -111,8 +109,8 @@ class Wifite(HackingTool):
 class EvilTwin(HackingTool):
     TITLE = "EvilTwin"
     DESCRIPTION = (
-        "Fakeap — perform Evil Twin Attack by getting credentials "
-        "using a Fake page and Fake Access Point."
+        "Fakeap: realiza ataques de gemelo malvado obteniendo credenciales\n"
+        "usando una página falsa y un punto de acceso falso."
     )
     INSTALL_COMMANDS = ["git clone https://github.com/Z4nzu/fakeap.git"]
     RUN_COMMANDS = ["cd fakeap && sudo bash fakeap.sh"]
@@ -124,8 +122,8 @@ class EvilTwin(HackingTool):
 class Fastssh(HackingTool):
     TITLE = "Fastssh"
     DESCRIPTION = (
-        "Fastssh — multi-threaded scan and brute force attack against SSH protocol\n"
-        "using the most commonly used credentials."
+        "Fastssh: escaneo multihilo y ataque de fuerza bruta contra el protocolo SSH\n"
+        "usando las credenciales más comunes."
     )
     INSTALL_COMMANDS = [
         "git clone https://github.com/Z4nzu/fastssh.git && cd fastssh && chmod +x fastssh.sh",
@@ -139,9 +137,9 @@ class Fastssh(HackingTool):
 class Howmanypeople(HackingTool):
     TITLE = "Howmanypeople"
     DESCRIPTION = (
-        "Count the number of people around you by monitoring wifi signals.\n"
-        "[@] WIFI ADAPTER REQUIRED\n"
-        "[*] It may be illegal to monitor networks for MAC addresses on networks you do not own."
+        "Cuenta el número de personas a tu alrededor monitoreando señales WiFi.\n"
+        "[@] REQUIERE ADAPTADOR WIFI\n"
+        "[*] Monitorear redes ajenas puede ser ilegal."
     )
     INSTALL_COMMANDS = [
         # Bug 14 fix: missing comma caused "sudo apt-get install tshark;sudo python3..."
@@ -155,10 +153,10 @@ class Howmanypeople(HackingTool):
 
 
 class Airgeddon(HackingTool):
-    TITLE = "Airgeddon (Wireless Attack Suite)"
+    TITLE = "Airgeddon (Suite de ataque inalámbrico)"
     DESCRIPTION = (
-        "Multi-use bash script for auditing wireless networks.\n"
-        "Covers WPA/WPA2, WEP, WPS, PMKID, evil twin, handshake capture and more."
+        "Script de bash multiuso para auditar redes inalámbricas.\n"
+        "Cubre WPA/WPA2, WEP, WPS, captura de handshake y más."
     )
     SUPPORTED_OS = ["linux"]
     REQUIRES_WIFI = True
@@ -170,10 +168,10 @@ class Airgeddon(HackingTool):
 
 
 class Hcxdumptool(HackingTool):
-    TITLE = "hcxdumptool (PMKID Capture)"
+    TITLE = "hcxdumptool (Captura de PMKID)"
     DESCRIPTION = (
-        "Capture packets and PMKID hashes from WLAN devices.\n"
-        "Usage: hcxdumptool -i <iface> -o capture.pcapng --enable_status=1"
+        "Captura paquetes y hashes PMKID de dispositivos WLAN.\n"
+        "Uso: hcxdumptool -i <iface> -o captura.pcapng"
     )
     SUPPORTED_OS = ["linux"]
     REQUIRES_WIFI = True
@@ -186,10 +184,10 @@ class Hcxdumptool(HackingTool):
 
 
 class Hcxtools(HackingTool):
-    TITLE = "hcxtools (PMKID/Hash Conversion)"
+    TITLE = "hcxtools (Conversión de PMKID/Hash)"
     DESCRIPTION = (
-        "Convert captured WLAN packets to hashcat/JtR-compatible format.\n"
-        "Usage: hcxpcapngtool -o hashes.txt capture.pcapng"
+        "Convierte paquetes WLAN capturados a formatos compatibles con hashcat/JtR.\n"
+        "Uso: hcxpcapngtool -o hashes.txt captura.pcapng"
     )
     SUPPORTED_OS = ["linux"]
     INSTALL_COMMANDS = [
@@ -201,18 +199,103 @@ class Hcxtools(HackingTool):
 
 
 class Bettercap(HackingTool):
-    TITLE = "Bettercap (Network/WiFi/BLE MITM)"
-    DESCRIPTION = "Swiss army knife for WiFi, BLE, HID, and Ethernet network recon and MITM attacks."
+    TITLE = "Bettercap (MITM de Red/WiFi/BLE)"
+    DESCRIPTION = "Navaja suiza para reconocimiento de redes Ethernet, WiFi, BLE e HID y ataques MITM."
     SUPPORTED_OS = ["linux"]
     INSTALL_COMMANDS = ["sudo apt-get install -y bettercap"]
     RUN_COMMANDS = ["sudo bettercap --help"]
     PROJECT_URL = "https://github.com/bettercap/bettercap"
 
 
+
+class Aircrackng(HackingTool):
+    TITLE = "Aircrack-ng"
+    DESCRIPTION = "Suite completa para evaluar la seguridad de redes WiFi (monitoreo, ataque, crackeo)."
+    INSTALL_COMMANDS = ["sudo apt-get install -y aircrack-ng"]
+    RUN_COMMANDS = ["aircrack-ng --help"]
+    PROJECT_URL = "https://github.com/aircrack-ng/aircrack-ng"
+    SUPPORTED_OS = ["linux"]
+    REQUIRES_WIFI = True
+
+
+class Reaver(HackingTool):
+    TITLE = "Reaver"
+    DESCRIPTION = "Ataque de fuerza bruta contra los PIN de registro de Wifi Protected Setup (WPS)."
+    INSTALL_COMMANDS = ["sudo apt-get install -y reaver"]
+    RUN_COMMANDS = ["reaver --help"]
+    PROJECT_URL = "https://github.com/t6x/reaver-wps-fork-t6x"
+    SUPPORTED_OS = ["linux"]
+    REQUIRES_WIFI = True
+
+
+class Bully(HackingTool):
+    TITLE = "Bully"
+    DESCRIPTION = "Implementación del ataque de fuerza bruta WPS, escrito en C."
+    INSTALL_COMMANDS = ["sudo apt-get install -y bully"]
+    RUN_COMMANDS = ["bully --help"]
+    PROJECT_URL = "https://github.com/aanarchyy/bully"
+    SUPPORTED_OS = ["linux"]
+    REQUIRES_WIFI = True
+
+
+class Kismet(HackingTool):
+    TITLE = "Kismet"
+    DESCRIPTION = "Un detector de redes inalámbricas de capa 2, sniffer y sistema de detección de intrusos (IDS)."
+    INSTALL_COMMANDS = ["sudo apt-get install -y kismet"]
+    RUN_COMMANDS = ["kismet"]
+    PROJECT_URL = "https://www.kismetwireless.net/"
+    SUPPORTED_OS = ["linux"]
+    REQUIRES_WIFI = True
+
+
+class MDK4(HackingTool):
+    TITLE = "MDK4"
+    DESCRIPTION = "Herramienta de prueba Wi-Fi para inyectar datos y probar vulnerabilidades en protocolos."
+    INSTALL_COMMANDS = [
+        "sudo apt-get install -y pkg-config libnl-3-dev libnl-genl-3-dev libpcap-dev",
+        "git clone https://github.com/aircrack-ng/mdk4.git",
+        "cd mdk4 && make && sudo make install"
+    ]
+    RUN_COMMANDS = ["mdk4 --help"]
+    PROJECT_URL = "https://github.com/aircrack-ng/mdk4"
+    SUPPORTED_OS = ["linux"]
+    REQUIRES_WIFI = True
+
+
+class WifijammerNG(HackingTool):
+    TITLE = "Wifijammer-NG"
+    DESCRIPTION = "Bloquea continuamente todas las redes wifi y clientes dentro del alcance."
+    INSTALL_COMMANDS = [
+        "git clone https://github.com/MisterBianco/wifijammer-ng.git",
+        "cd wifijammer-ng && pip install -r requirements.txt"
+    ]
+    RUN_COMMANDS = ["cd wifijammer-ng && sudo python3 wifijammer.py"]
+    PROJECT_URL = "https://github.com/MisterBianco/wifijammer-ng"
+    SUPPORTED_OS = ["linux"]
+    REQUIRES_WIFI = True
+
+
+class Asleap(HackingTool):
+    TITLE = "Asleap"
+    DESCRIPTION = "Recupera activamente contraseñas LEAP/PPTP."
+    INSTALL_COMMANDS = ["sudo apt-get install -y asleap"]
+    RUN_COMMANDS = ["asleap -h"]
+    PROJECT_URL = "https://github.com/joswr1ght/asleap"
+    SUPPORTED_OS = ["linux"]
+    REQUIRES_WIFI = True
+
+
 class WirelessAttackTools(HackingToolsCollection):
-    TITLE = "Wireless attack tools"
+    TITLE = "Herramientas de ataque inalámbrico"
     TOOLS = [
         WIFIPumpkin(),
+        Aircrackng(),
+        Reaver(),
+        Bully(),
+        Kismet(),
+        MDK4(),
+        WifijammerNG(),
+        Asleap(),
         pixiewps(),
         BluePot(),
         Fluxion(),

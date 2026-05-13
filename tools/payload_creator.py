@@ -106,15 +106,6 @@ class Venom(HackingTool):
     PROJECT_URL = "https://github.com/r00t-3xp10it/venom"
 
 
-class Spycam(HackingTool):
-    TITLE = "Spycam"
-    DESCRIPTION = "Generates a Win32 payload that captures webcam images every 1 minute."
-    INSTALL_COMMANDS = [
-        "git clone https://github.com/indexnotfound404/spycam.git",
-        "cd spycam && bash install.sh && chmod +x spycam",
-    ]
-    RUN_COMMANDS = ["cd spycam && ./spycam"]
-    PROJECT_URL = "https://github.com/indexnotfound404/spycam"
 
 
 class MobDroid(HackingTool):
@@ -145,7 +136,6 @@ class PayloadCreatorTools(HackingToolsCollection):
         Stitch(),
         MSFVenom(),
         Venom(),
-        Spycam(),
         MobDroid(),
         Enigma(),
     ]

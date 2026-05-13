@@ -40,17 +40,6 @@ class LockPhish(HackingTool):
     PROJECT_URL = "https://github.com/JasonJerry/lockphish"
 
 
-class Droidcam(HackingTool):
-    TITLE = "DroidCam (Capture Image)"
-    DESCRIPTION = "Powerful Tool For Grab Front Camera Snap Using A Link"
-    SUPPORTED_OS = ["linux"]
-    INSTALL_COMMANDS = [
-        # Bug 16 fix: missing comma caused two strings to be implicitly concatenated into one
-        "git clone https://github.com/kinghacker0/WishFish.git",
-        "sudo apt install -y php wget openssh-client",
-    ]
-    RUN_COMMANDS = ["cd WishFish && sudo bash wishfish.sh"]
-    PROJECT_URL = "https://github.com/kinghacker0/WishFish"
 
 
 class EvilApp(HackingTool):
@@ -70,7 +59,6 @@ class AndroidAttackTools(HackingToolsCollection):
         Keydroid(),
         MySMS(),
         LockPhish(),
-        Droidcam(),
         EvilApp()
     ]
 

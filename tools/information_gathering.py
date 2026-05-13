@@ -9,12 +9,13 @@ from core import clear_screen
 
 from rich.panel import Panel
 from rich.text import Text
-from rich.prompt import Prompt
+from rich.prompt import Prompt, Confirm
+from rich import box
 
 
 class NMAP(HackingTool):
-    TITLE = "Network Map (nmap)"
-    DESCRIPTION = "Free and open source utility for network discovery and security auditing"
+    TITLE = "Mapa de Red (nmap)"
+    DESCRIPTION = "Utilidad gratuita y de código abierto para el descubrimiento de redes y auditoría de seguridad"
     INSTALL_COMMANDS = [
         "git clone https://github.com/nmap/nmap.git",
         "sudo chmod -R 755 nmap && cd nmap && sudo ./configure && make && sudo make install"
@@ -27,8 +28,8 @@ class NMAP(HackingTool):
 
 class Dracnmap(HackingTool):
     TITLE = "Dracnmap"
-    DESCRIPTION = "Dracnmap is an open source program which is using to \n" \
-                  "exploit the network and gathering information with nmap help."
+    DESCRIPTION = "Dracnmap es un programa de código abierto que se utiliza para \n" \
+                  "explotar la red y recopilar información con la ayuda de nmap."
     INSTALL_COMMANDS = [
         "git clone https://github.com/Screetsec/Dracnmap.git",
         "cd Dracnmap && chmod +x dracnmap-v2.2-dracOs.sh  dracnmap-v2.2.sh"
@@ -38,7 +39,7 @@ class Dracnmap(HackingTool):
 
 
 class PortScan(HackingTool):
-    TITLE = "Port scanning"
+    TITLE = "Escaneo de puertos"
 
     def __init__(self):
         super().__init__(installable=False)
@@ -46,12 +47,12 @@ class PortScan(HackingTool):
     def run(self):
         clear_screen()
         console.print(Panel(Text(self.TITLE, justify="center"), style="bold magenta"))
-        target = Prompt.ask("[bold]Select a Target IP[/bold magenta]", default="", show_default=False)
+        target = Prompt.ask("[bold magenta]Seleccione una IP objetivo[/bold magenta]", default="", show_default=False)
         subprocess.run(["sudo", "nmap", "-O", "-Pn", target])
 
 
 class Host2IP(HackingTool):
-    TITLE = "Host to IP "
+    TITLE = "Host a IP"
 
     def __init__(self):
         super().__init__(installable=False)
@@ -59,15 +60,15 @@ class Host2IP(HackingTool):
     def run(self):
         clear_screen()
         console.print(Panel(Text(self.TITLE, justify="center"), style="bold magenta"))
-        host = Prompt.ask("Enter host name (e.g. www.google.com):-  ")
+        host = Prompt.ask("Ingrese el nombre del host (ej: www.google.com):-  ")
         ips = socket.gethostbyname(host)
         console.print("[bold magenta]{host} -> {ips}[/bold magenta]")
 
 
 class XeroSploit(HackingTool):
     TITLE = "Xerosploit"
-    DESCRIPTION = "Xerosploit is a penetration testing toolkit whose goal is to perform\n" \
-                  "man-in-the-middle attacks for testing purposes"
+    DESCRIPTION = "Xerosploit es un conjunto de herramientas de prueba de penetración cuyo objetivo es realizar\n" \
+                  "ataques de hombre en el medio (MITM) con fines de prueba"
     INSTALL_COMMANDS = [
         "git clone https://github.com/LionSec/xerosploit.git",
         "cd xerosploit && sudo python install.py"
@@ -77,8 +78,8 @@ class XeroSploit(HackingTool):
 
 
 class RedHawk(HackingTool):
-    TITLE = "RED HAWK (All In One Scanning)"
-    DESCRIPTION = "All in one tool for Information Gathering and Vulnerability Scanning."
+    TITLE = "RED HAWK (Escaneo Todo en Uno)"
+    DESCRIPTION = "Herramienta todo en uno para recolección de información y escaneo de vulnerabilidades."
     INSTALL_COMMANDS = [
         "git clone https://github.com/Tuhinshubhra/RED_HAWK.git"]
     RUN_COMMANDS = ["cd RED_HAWK;php rhawk.php"]
@@ -86,22 +87,21 @@ class RedHawk(HackingTool):
 
 
 class ReconSpider(HackingTool):
-    TITLE = "ReconSpider(For All Scanning)"
-    DESCRIPTION = "ReconSpider is most Advanced Open Source Intelligence (OSINT)" \
-                  " Framework for scanning IP Address, Emails, \n" \
-                  "Websites, Organizations and find out information from" \
-                  " different sources.\n"
+    TITLE = "ReconSpider (Para todo tipo de escaneo)"
+    DESCRIPTION = "ReconSpider es el framework de inteligencia de fuentes abiertas (OSINT) más avanzado \n" \
+                  "para escanear direcciones IP, correos electrónicos, sitios web, organizaciones \n" \
+                  "y encontrar información de diferentes fuentes.\n"
     INSTALL_COMMANDS = [
         "git clone https://github.com/bhavsec/reconspider.git",
-        "sudo apt install -y python3 python3-pip && cd reconspider && pip install --user ."
+        "sudo apt install -y python3 python3-pip && cd reconspider && pip install --user --break-system-packages ."
     ]
     RUN_COMMANDS = ["cd reconspider;python3 reconspider.py"]
     PROJECT_URL = "https://github.com/bhavsec/reconspider"
 
 
 class IsItDown(HackingTool):
-    TITLE = "IsItDown (Check Website Down/Up)"
-    DESCRIPTION = "Check Website Is Online or Not"
+    TITLE = "IsItDown (Comprobar si un sitio web está caído)"
+    DESCRIPTION = "Comprueba si un sitio web está en línea o no"
 
     def __init__(self):
         super().__init__(
@@ -113,12 +113,12 @@ class IsItDown(HackingTool):
 
 
 class Infoga(HackingTool):
-    TITLE = "Infoga - Email OSINT"
-    DESCRIPTION = "Infoga is a tool gathering email accounts information\n" \
-                  "(ip, hostname, country,...) from different public source"
+    TITLE = "Infoga - OSINT de correo electrónico"
+    DESCRIPTION = "Infoga es una herramienta para recopilar información de cuentas de correo electrónico\n" \
+                  "(ip, hostname, país, ...) de diferentes fuentes públicas"
     INSTALL_COMMANDS = [
         "git clone https://github.com/m4ll0k/Infoga.git",
-        "cd Infoga && pip install --user ."
+        "cd Infoga && pip install --user --break-system-packages ."
     ]
     RUN_COMMANDS = ["cd Infoga;python3 infoga.py"]
     PROJECT_URL = "https://github.com/m4ll0k/Infoga"
@@ -126,7 +126,7 @@ class Infoga(HackingTool):
 
 class ReconDog(HackingTool):
     TITLE = "ReconDog"
-    DESCRIPTION = "ReconDog Information Gathering Suite"
+    DESCRIPTION = "Suite de recolección de información ReconDog"
     INSTALL_COMMANDS = ["git clone https://github.com/s0md3v/ReconDog.git"]
     RUN_COMMANDS = ["cd ReconDog;sudo python dog"]
     PROJECT_URL = "https://github.com/s0md3v/ReconDog"
@@ -134,7 +134,7 @@ class ReconDog(HackingTool):
 
 class Striker(HackingTool):
     TITLE = "Striker"
-    DESCRIPTION = "Recon & Vulnerability Scanning Suite"
+    DESCRIPTION = "Suite de reconocimiento y escaneo de vulnerabilidades"
     INSTALL_COMMANDS = [
         "git clone https://github.com/s0md3v/Striker.git",
         "cd Striker && pip3 install -r requirements.txt"
@@ -143,7 +143,7 @@ class Striker(HackingTool):
 
     def run(self):
         from config import get_tools_dir
-        site = Prompt.ask("Enter Site Name (example.com)")
+        site = Prompt.ask("Ingrese el nombre del sitio (ejemplo.com)")
         # Bug 3 fix: os.chdir() corrupts the process CWD permanently — use cwd= instead
         subprocess.run(
             ["sudo", "python3", "striker.py", site],
@@ -152,11 +152,11 @@ class Striker(HackingTool):
 
 
 class SecretFinder(HackingTool):
-    TITLE = "SecretFinder (like API & etc)"
-    DESCRIPTION = "SecretFinder - A python script for find sensitive data \n" \
-                  "like apikeys, accesstoken, authorizations, jwt,..etc \n " \
-                  "and search anything on javascript files.\n\n " \
-                  "Usage: python SecretFinder.py -h"
+    TITLE = "SecretFinder (Buscador de APIs y secretos)"
+    DESCRIPTION = "SecretFinder: un script de Python para encontrar datos sensibles \n" \
+                  "como llaves de API, tokens de acceso, autorizaciones, JWT, etc. \n " \
+                  "y buscar cualquier cosa en archivos JavaScript.\n\n " \
+                  "Uso: python SecretFinder.py -h"
     INSTALL_COMMANDS = [
         "git clone https://github.com/m4ll0k/SecretFinder.git secretfinder",
         "cd secretfinder; sudo pip3 install -r requirements.txt"
@@ -168,10 +168,10 @@ class SecretFinder(HackingTool):
 
 
 class Shodan(HackingTool):
-    TITLE = "Find Info Using Shodan"
-    DESCRIPTION = "Get ports, vulnerabilities, information, banners,..etc \n " \
-                  "for any IP with Shodan (no apikey! no rate limit!)\n" \
-                  "[X] Don't use this tool because your ip will be blocked by Shodan!"
+    TITLE = "Buscar información usando Shodan"
+    DESCRIPTION = "Obtenga puertos, vulnerabilidades, información, banners, etc. \n " \
+                  "para cualquier IP con Shodan (¡sin llave de API! ¡sin límites!)\n" \
+                  "[X] ¡No use esta herramienta porque su IP será bloqueada por Shodan!"
     INSTALL_COMMANDS = ["git clone https://github.com/m4ll0k/Shodanfy.py.git"]
     PROJECT_URL = "https://github.com/m4ll0k/Shodanfy.py"
 
@@ -180,17 +180,17 @@ class Shodan(HackingTool):
 
 
 class PortScannerRanger(HackingTool):
-    TITLE = "Port Scanner - rang3r"
-    DESCRIPTION = "rang3r is a python script which scans in multi thread\n " \
-                  "all alive hosts within your range that you specify."
+    TITLE = "Escáner de Puertos - rang3r"
+    DESCRIPTION = "rang3r es un script de Python que escanea en hilos múltiples\n " \
+                  "todos los hosts activos dentro del rango que especifique."
     INSTALL_COMMANDS = [
         "git clone https://github.com/floriankunushevci/rang3r.git;"
-        "pip install --user termcolor"]
+        "pip install --user --break-system-packages termcolor"]
     PROJECT_URL = "https://github.com/floriankunushevci/rang3r"
 
     def run(self):
         from config import get_tools_dir
-        ip = Prompt.ask("Enter IP")
+        ip = Prompt.ask("Ingrese la IP")
         # Bug 3 fix: os.chdir() replaced with cwd= parameter
         subprocess.run(
             ["sudo", "python3", "rang3r.py", "--ip", ip],
@@ -200,13 +200,13 @@ class PortScannerRanger(HackingTool):
 
 class Breacher(HackingTool):
     TITLE = "Breacher"
-    DESCRIPTION = "An advanced multithreaded admin panel finder written in python."
+    DESCRIPTION = "Un buscador de paneles de administración avanzado escrito en Python."
     INSTALL_COMMANDS = ["git clone https://github.com/s0md3v/Breacher.git"]
     PROJECT_URL = "https://github.com/s0md3v/Breacher"
 
     def run(self):
         from config import get_tools_dir
-        domain = Prompt.ask("Enter domain (example.com)")
+        domain = Prompt.ask("Ingrese el dominio (ejemplo.com)")
         # Bug 3 fix: os.chdir() replaced with cwd= parameter
         subprocess.run(
             ["python3", "breacher.py", "-u", domain],
@@ -217,22 +217,22 @@ class Breacher(HackingTool):
 class TheHarvester(HackingTool):
     TITLE = "theHarvester (OSINT)"
     DESCRIPTION = (
-        "Gather emails, names, subdomains, IPs and URLs from public sources.\n"
-        "Usage: theHarvester -d example.com -b all"
+        "Recopila correos electrónicos, nombres, subdominios, IPs y URLs de fuentes públicas.\n"
+        "Uso: theHarvester -d ejemplo.com -b all"
     )
     INSTALL_COMMANDS = [
         "git clone https://github.com/laramies/theHarvester.git",
-        "cd theHarvester && pip install --user -r requirements/base.txt",
+        "cd theHarvester && pip install --user --break-system-packages -r requirements/base.txt",
     ]
     RUN_COMMANDS = ["cd theHarvester && python3 theHarvester.py -h"]
     PROJECT_URL = "https://github.com/laramies/theHarvester"
 
 
 class Amass(HackingTool):
-    TITLE = "Amass (Attack Surface Mapping)"
+    TITLE = "Amass (Mapeo de superficie de ataque)"
     DESCRIPTION = (
-        "In-depth subdomain enumeration and attack surface mapping.\n"
-        "Usage: amass enum -d example.com"
+        "Enumeración profunda de subdominios y mapeo de superficie de ataque.\n"
+        "Uso: amass enum -d ejemplo.com"
     )
     SUPPORTED_OS = ["linux"]
     REQUIRES_GO = True
@@ -244,10 +244,10 @@ class Amass(HackingTool):
 
 
 class Masscan(HackingTool):
-    TITLE = "Masscan (Fast Port Scanner)"
+    TITLE = "Masscan (Escáner de puertos rápido)"
     DESCRIPTION = (
-        "Fastest internet port scanner — 10 million packets/sec.\n"
-        "Usage: masscan -p1-65535 <IP> --rate=1000"
+        "El escáner de puertos más rápido de internet: 10 millones de paquetes/seg.\n"
+        "Uso: masscan -p1-65535 <IP> --rate=1000"
     )
     SUPPORTED_OS = ["linux"]
     INSTALL_COMMANDS = ["sudo apt-get install -y masscan"]
@@ -276,9 +276,33 @@ class Holehe(HackingTool):
         "Check if an email address is registered on 120+ websites.\n"
         "Usage: holehe user@example.com"
     )
-    INSTALL_COMMANDS = ["pip install --user holehe"]
-    RUN_COMMANDS = ["holehe --help"]
+    INSTALL_COMMANDS = ["pip install --user --break-system-packages holehe"]
     PROJECT_URL = "https://github.com/megadose/holehe"
+
+    def run(self):
+        email = Prompt.ask("[bold cyan]Introduce el correo a investigar[/bold cyan]")
+        console.print(f"[yellow][*] Escaneando {email}... por favor espera.[/] \n")
+        
+        # Ejecutamos holehe y capturamos la salida para procesar los links
+        process = subprocess.run(["holehe", email], capture_output=True, text=True)
+        print(process.stdout) # Mostramos el resultado original
+
+        # Extraemos los sitios que tienen [+] y parecen dominios
+        detected_sites = []
+        for line in process.stdout.splitlines():
+            if "[+]" in line and "." in line and "Email used" not in line:
+                site = line.split("[+]")[-1].strip()
+                detected_sites.append(site)
+
+        if detected_sites:
+            console.print(Panel(
+                "\n".join([f"🔗 [bold green]https://www.{site}[/]" for site in detected_sites]),
+                title="[bold green]Enlaces de Cuentas Detectadas[/]",
+                border_style="green",
+                box=box.ROUNDED
+            ))
+        else:
+            console.print("[red][!] No se detectaron cuentas vinculadas.[/]")
 
 
 class Maigret(HackingTool):
@@ -287,9 +311,157 @@ class Maigret(HackingTool):
         "Collect a dossier on a person by username across 3000+ sites.\n"
         "Usage: maigret <username>"
     )
-    INSTALL_COMMANDS = ["pip install --user maigret"]
+    INSTALL_COMMANDS = ["pip install --user --break-system-packages maigret"]
     RUN_COMMANDS = ["maigret --help"]
     PROJECT_URL = "https://github.com/soxoj/maigret"
+
+
+class PhoneInfoga(HackingTool):
+    TITLE = "PhoneInfoga"
+    DESCRIPTION = "Advanced information gathering & OSINT framework for phone numbers."
+    INSTALL_COMMANDS = [
+        "curl -sSL https://raw.githubusercontent.com/sundowndev/phoneinfoga/master/support/scripts/install | bash",
+        "sudo mv ./phoneinfoga /usr/local/bin/phoneinfoga"
+    ]
+    PROJECT_URL = "https://github.com/sundowndev/phoneinfoga"
+
+    def run(self):
+        number = Prompt.ask("[bold cyan]Introduce el número (ej: +57300...) o nombre de usuario[/bold cyan]")
+        subprocess.run(["phoneinfoga", "scan", "-n", number])
+        Prompt.ask("\n[bold yellow]Presione Enter para volver al menú[/bold yellow]")
+
+
+class Ignorant(HackingTool):
+    TITLE = "Ignorant (Phone Number OSINT)"
+    DESCRIPTION = "Check if a phone number is registered on various social media platforms."
+    INSTALL_COMMANDS = ["pip install --user --break-system-packages ignorant"]
+    PROJECT_URL = "https://github.com/megadose/ignorant"
+
+    def run(self):
+        raw_number = Prompt.ask("[bold cyan]Introduce el número[/bold cyan]")
+        clean = raw_number.replace("+", "").strip()
+        parts = clean.split()
+        
+        # Lógica inteligente para corregir el formato automáticamente
+        if len(parts) == 1:
+            if len(clean) == 10: # Caso: 3152738241 (Colombia)
+                console.print("[yellow][*] Detectado número de 10 dígitos. Asumiendo +57 (Colombia)...[/yellow]")
+                code, num = "57", clean
+            elif len(clean) == 12: # Caso: 573152738241
+                code, num = clean[:2], clean[2:]
+            else:
+                console.print("[red][!] No se pudo determinar el código de país. Usa espacio: '57 315...'[/red]")
+                Prompt.ask("\n[bold yellow]Presione Enter para volver[/bold yellow]")
+                return
+        else:
+            code, num = parts[0], parts[1]
+
+        console.print(f"[green][*] Escaneando: {code} {num}[/green]")
+        subprocess.run(["ignorant", code, num])
+        Prompt.ask("\n[bold yellow]Presione Enter para volver al menú[/bold yellow]")
+
+
+class Sherlock(HackingTool):
+    TITLE = "Sherlock"
+    DESCRIPTION = "Hunt down social media accounts by username across 75+ social networks."
+    INSTALL_COMMANDS = [
+        "git clone https://github.com/sherlock-project/sherlock.git",
+        "cd sherlock && pip install -r requirements.txt"
+    ]
+    PROJECT_URL = "https://github.com/sherlock-project/sherlock"
+
+    def run(self):
+        from config import get_tools_dir
+        username = Prompt.ask("Enter Username")
+        subprocess.run(["python3", "sherlock", username], cwd=str(get_tools_dir() / "sherlock"))
+
+
+class TrueCaller(HackingTool):
+    TITLE = "TrueCaller OSINT"
+    DESCRIPTION = "Identify phone numbers using TrueCaller's database. Requires login."
+    INSTALL_COMMANDS = ["pip install --break-system-packages truecaller-py"]
+    PROJECT_URL = "https://github.com/theofficialvicky/truecaller-py"
+
+    def run(self):
+        number = Prompt.ask("[bold cyan]Introduce el número a buscar[/bold cyan]")
+        subprocess.run(["truecaller-py", "search", "-n", number])
+
+
+class DiscordOSINT(HackingTool):
+    TITLE = "Discord OSINT"
+    DESCRIPTION = "Gather information about a Discord user, server, or token."
+    INSTALL_COMMANDS = [
+        "git clone https://github.com/mrm8488/Discord-OSINT.git",
+        "cd Discord-OSINT && pip install --break-system-packages -r requirements.txt"
+    ]
+    PROJECT_URL = "https://github.com/mrm8488/Discord-OSINT"
+
+    def run(self):
+        from config import get_tools_dir
+        subprocess.run(["python3", "main.py"], cwd=str(get_tools_dir() / "Discord-OSINT"))
+
+
+class SmartRecon(HackingTool):
+    TITLE = "Smart Recon (Orquestador Universal)"
+    DESCRIPTION = "Flujo OSINT conectado: Teléfono ➔ Redes Sociales ➔ Email ➔ Username."
+
+    def __init__(self):
+        super().__init__(installable=False, runnable=True)
+
+    def run(self):
+        clear_screen()
+        console.print(Panel(
+            Text("Orquestador Smart Recon", justify="center", style="bold white"),
+            style="bold magenta", box=box.DOUBLE
+        ))
+
+        target_type = Prompt.ask(
+            "[bold cyan]¿Qué tipo de dato tienes?[/bold cyan]",
+            choices=["telefono", "username", "email", "dominio"],
+            default="telefono"
+        )
+        target_val = Prompt.ask(f"[bold cyan]Introduce el {target_type}[/bold cyan]")
+
+        if target_type == "telefono":
+            console.print("\n[bold yellow][*] Iniciando flujo para Teléfono...[/bold yellow]")
+            # PhoneInfoga
+            if Confirm.ask("¿Ejecutar PhoneInfoga?", default=True):
+                subprocess.run(["phoneinfoga", "scan", "-n", target_val])
+            # Ignorant
+            if Confirm.ask("¿Verificar redes sociales con Ignorant?", default=True):
+                subprocess.run(["ignorant", target_val])
+            # TrueCaller
+            if Confirm.ask("¿Buscar en TrueCaller?", default=True):
+                subprocess.run(["truecaller-py", "search", "-n", target_val])
+
+        elif target_type == "username":
+            console.print("\n[bold yellow][*] Iniciando flujo para Username...[/bold yellow]")
+            # Sherlock
+            if Confirm.ask("¿Ejecutar Sherlock?", default=True):
+                from config import get_tools_dir
+                subprocess.run(["python3", "sherlock", target_val], cwd=str(get_tools_dir() / "sherlock"))
+            # Maigret
+            if Confirm.ask("¿Generar dossier con Maigret?", default=True):
+                subprocess.run(["maigret", target_val])
+
+        elif target_type == "email":
+            console.print("\n[bold yellow][*] Iniciando flujo para Email...[/bold yellow]")
+            # Holehe
+            if Confirm.ask("¿Verificar cuentas con Holehe?", default=True):
+                subprocess.run(["holehe", target_val])
+            # Infoga
+            if Confirm.ask("¿Ejecutar Infoga?", default=True):
+                from config import get_tools_dir
+                subprocess.run(["python3", "infoga.py", "-t", target_val], cwd=str(get_tools_dir() / "Infoga"))
+
+        elif target_type == "dominio":
+            console.print("\n[bold yellow][*] Iniciando flujo para Dominio...[/bold yellow]")
+            # theHarvester
+            if Confirm.ask("¿Ejecutar theHarvester?", default=True):
+                from config import get_tools_dir
+                subprocess.run(["python3", "theHarvester.py", "-d", target_val, "-b", "all"], cwd=str(get_tools_dir() / "theHarvester"))
+
+        console.print("\n[bold green][+] Flujo de Smart Recon finalizado.[/bold green]")
 
 
 class Httpx(HackingTool):
@@ -309,7 +481,7 @@ class Httpx(HackingTool):
 class SpiderFoot(HackingTool):
     TITLE = "SpiderFoot (OSINT Automation)"
     DESCRIPTION = "Automates OSINT collection for threat intelligence and attack surface mapping."
-    INSTALL_COMMANDS = ["pip install --user spiderfoot"]
+    INSTALL_COMMANDS = ["pip install --user --break-system-packages spiderfoot"]
     RUN_COMMANDS = ["spiderfoot -h"]
     PROJECT_URL = "https://github.com/smicallef/spiderfoot"
 
@@ -345,7 +517,7 @@ class Gitleaks(HackingTool):
 
 
 class InformationGatheringTools(HackingToolsCollection):
-    TITLE = "Information gathering tools"
+    TITLE = "Herramientas de Recolección de Información"
     TOOLS = [
         NMAP(),
         Dracnmap(),
@@ -368,6 +540,12 @@ class InformationGatheringTools(HackingToolsCollection):
         RustScan(),
         Holehe(),
         Maigret(),
+        PhoneInfoga(),
+        Ignorant(),
+        Sherlock(),
+        TrueCaller(),
+        DiscordOSINT(),
+        SmartRecon(),
         Httpx(),
         SpiderFoot(),
         Subfinder(),

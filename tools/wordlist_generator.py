@@ -11,8 +11,7 @@ from core import HackingTool, HackingToolsCollection, console
 
 class Cupp(HackingTool):
     TITLE = "Cupp"
-    # Bug 24 fix: DESCRIPTION was copy-pasted from WlCreator — completely wrong
-    DESCRIPTION = "Common User Passwords Profiler — generates personalized wordlists based on target info."
+    DESCRIPTION = "Common User Passwords Profiler: genera diccionarios personalizados basados en información del objetivo."
     INSTALL_COMMANDS = ["git clone https://github.com/Mebus/cupp.git"]
     RUN_COMMANDS = ["cd cupp && python3 cupp.py -i"]
     PROJECT_URL = "https://github.com/Mebus/cupp"
@@ -29,10 +28,10 @@ class Cupp(HackingTool):
 
 
 class WlCreator(HackingTool):
-    TITLE = "WordlistCreator"
-    DESCRIPTION = "WlCreator is a C program that can create all possibilities" \
-                  " of passwords,\n and you can choose Length, Lowercase, " \
-                  "Capital, Numbers and Special Chars"
+    TITLE = "Creador de Diccionarios"
+    DESCRIPTION = "WlCreator es un programa en C que puede crear todas las posibilidades" \
+                  " de contraseñas,\n y puedes elegir Longitud, Minúsculas, " \
+                  "Mayúsculas, Números y Caracteres Especiales."
     INSTALL_COMMANDS = ["git clone https://github.com/Z4nzu/wlcreator.git"]
     RUN_COMMANDS = [
         "cd wlcreator && sudo gcc -o wlcreator wlcreator.c && ./wlcreator 5"]
@@ -51,7 +50,7 @@ class WlCreator(HackingTool):
 
 class GoblinWordGenerator(HackingTool):
     TITLE = "Goblin WordGenerator"
-    DESCRIPTION = "Goblin WordGenerator"
+    DESCRIPTION = "Generador de diccionarios Goblin"
     INSTALL_COMMANDS = [
         "git clone https://github.com/UndeadSec/GoblinWordGenerator.git"]
     RUN_COMMANDS = ["cd GoblinWordGenerator && python3 goblin.py"]
@@ -69,12 +68,12 @@ class GoblinWordGenerator(HackingTool):
 
 
 class showme(HackingTool):
-    TITLE = "Password list (1.4 Billion Clear Text Password)"
-    DESCRIPTION = "This tool allows you to perform OSINT and reconnaissance on " \
-                  "an organisation or an individual. It allows one to search " \
-                  "1.4 Billion clear text credentials which was dumped as " \
-                  "part of BreachCompilation leak. This database makes " \
-                  "finding passwords faster and easier than ever before."
+    TITLE = "Lista de contraseñas (1.4 mil millones de contraseñas en texto plano)"
+    DESCRIPTION = "Esta herramienta te permite realizar OSINT y reconocimiento sobre " \
+                  "una organización o individuo. Permite buscar entre " \
+                  "1.4 mil millones de credenciales en texto plano que fueron filtradas como " \
+                  "parte de BreachCompilation. Esta base de datos hace que " \
+                  "encontrar contraseñas sea más rápido y fácil que nunca."
     INSTALL_COMMANDS = [
         "git clone https://github.com/Viralmaniar/SMWYG-Show-Me-What-You-Got.git",
         "cd SMWYG-Show-Me-What-You-Got && pip3 install -r requirements.txt"
@@ -94,10 +93,10 @@ class showme(HackingTool):
 
 
 class Hashcat(HackingTool):
-    TITLE = "Hashcat (Password Cracker)"
+    TITLE = "Hashcat (Crackeador de Contraseñas)"
     DESCRIPTION = (
-        "World's fastest GPU/CPU password recovery tool — supports 300+ hash types.\n"
-        "Usage: hashcat -m 0 -a 0 hashes.txt wordlist.txt"
+        "La herramienta de recuperación de contraseñas por GPU/CPU más rápida del mundo: admite más de 300 tipos de hashes.\n"
+        "Uso: hashcat -m 0 -a 0 hashes.txt diccionario.txt"
     )
     SUPPORTED_OS = ["linux"]
     INSTALL_COMMANDS = ["sudo apt-get install -y hashcat"]
@@ -108,8 +107,8 @@ class Hashcat(HackingTool):
 class JohnTheRipper(HackingTool):
     TITLE = "John the Ripper"
     DESCRIPTION = (
-        "Open-source password security auditing and recovery tool.\n"
-        "Usage: john --wordlist=wordlist.txt hashfile"
+        "Herramienta de auditoría de seguridad y recuperación de contraseñas de código abierto.\n"
+        "Uso: john --wordlist=diccionario.txt archivo_de_hashes"
     )
     SUPPORTED_OS = ["linux"]
     INSTALL_COMMANDS = ["sudo apt-get install -y john"]
@@ -118,10 +117,10 @@ class JohnTheRipper(HackingTool):
 
 
 class Haiti(HackingTool):
-    TITLE = "haiti (Hash Type Identifier)"
+    TITLE = "haiti (Identificador de tipo de Hash)"
     DESCRIPTION = (
-        "Identify hash types — supports 300+ algorithms.\n"
-        "Usage: haiti <hash>"
+        "Identifica tipos de hash: admite más de 300 algoritmos.\n"
+        "Uso: haiti <hash>"
     )
     REQUIRES_RUBY = True
     INSTALL_COMMANDS = ["gem install haiti-hash"]
@@ -130,7 +129,7 @@ class Haiti(HackingTool):
 
 
 class WordlistGeneratorTools(HackingToolsCollection):
-    TITLE = "Wordlist Generator"
+    TITLE = "Generador de Diccionarios (Wordlists)"
     TOOLS = [
         Cupp(),
         WlCreator(),
@@ -154,7 +153,7 @@ class WordlistGeneratorTools(HackingToolsCollection):
             desc = getattr(t, "DESCRIPTION", "") or ""
             table.add_row(str(idx), t.TITLE, desc)
 
-        table.add_row("[red]99[/red]", "[bold red]Exit[/bold red]", "Return to previous menu")
+        table.add_row("[red]99[/red]", "[bold red]Salir[/bold red]", "Volver al menú anterior")
         console.print(table)
 
 if __name__ == "__main__":
