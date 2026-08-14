@@ -3,3 +3,5 @@
 # flask is unused — removed
 # requests is unused at runtime — removed
 rich>=13.0.0
+flask>=3.0.0
+flask-cors>=4.0.0

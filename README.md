@@ -1,109 +1,190 @@
 <div align="center">
 
-# 🌌 PANDORA FRAMEWORK
-### 🛠 Mod by TAKIZAWA
+# 🌌 PANDORA FRAMEWORK — v2.0.0 WEB DASHBOARD & AI WAR ROOM
+### 🛠 Mod by TAKIZAWA | Elite Cybersecurity Operational Hub
 
-<p><b>Advanced All-in-One Hacking Framework for Researchers & Pentesters</b></p>
+<p><b>Advanced All-in-One Cybersecurity Suite, Multi-Agent AI War Room & Interactive Tool Workspaces</b></p>
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)&nbsp;
-[![Version](https://img.shields.io/badge/PANDORA-v2.0.0-magenta?style=flat-square)](#)&nbsp;
-[![Termux](https://img.shields.io/badge/Termux-Supported-orange?style=flat-square&logo=termux&logoColor=white)](#)&nbsp;
-[![Takizawa](https://img.shields.io/badge/Mod_by-TAKIZAWA-yellow?style=flat-square)](#)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Backend-Flask_SSE-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![JS SPA](https://img.shields.io/badge/Frontend-Vanilla_JS_SPA-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/)
+[![Termux](https://img.shields.io/badge/Mobile-Termux_Supported-orange?style=for-the-badge&logo=termux&logoColor=white)](#)
+[![AI Agency](https://img.shields.io/badge/AI-5_Specialized_Personas-ff007f?style=for-the-badge)](#)
 
 ---
 
-**PANDORA** es una versión optimizada y rediseñada del framework `hackingtool`. Cuenta con una interfaz tipo Dashboard profesional, búsqueda inteligente integrada y soporte nativo para entornos sin root en **Termux**.
+**PANDORA FRAMEWORK** es una plataforma integral de ciberseguridad, pentesting y respuesta a incidentes rediseñada sobre la base de `hackingtool`. Esta actualización v2.0.0 transforma el conjunto de herramientas en un **Dashboard Web interactivo con arquitectura SPA (Single Page Application)**, **Páginas y Menús Dedicados para cada herramienta**, **Asistente de IA con 5 Personas Especializadas**, **War Room Multi-Agente** y **Streaming de Ejecución en Tiempo Real** optimizado para Linux y Termux (Android).
 
 </div>
 
 ---
 
-## 🚀 Guía de Instalación
+## 🏗️ Arquitectura General del Sistema
 
-### 🖥️ 1. Instalación en PC (Linux / Kali / Ubuntu / Parrot)
+El framework opera mediante una arquitectura desacoplada de alto rendimiento basada en cliente-servidor:
 
-Para usar Pandora en tu computadora, asegúrate de cumplir con los requisitos básicos.
+```
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                                PANDORA WEB DASHBOARD (SPA)                              │
+│                                                                                         │
+│  ┌─────────────────────────┐   ┌───────────────────────────┐   ┌─────────────────────┐  │
+│  │   Grid & Categorías     │   │ Página por Herramienta    │   │  War Room & AI Chat │  │
+│  │ (Filtros/Búsqueda '/')  │   │  (#tool/<tool_id>)        │   │ (5 Personas IA)     │  │
+│  └────────────┬────────────┘   └─────────────┬─────────────┘   └──────────┬──────────┘  │
+└───────────────┼──────────────────────────────┼────────────────────────────┼─────────────┘
+                │                              │                            │
+                │        HTTP REST / EventSource (Server-Sent Events)       │
+                ▼                              ▼                            ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                              PANDORA FLASK BACKEND ENGINE                               │
+│                                                                                         │
+│  ┌─────────────────────────┐   ┌───────────────────────────┐   ┌─────────────────────┐  │
+│  │    server.py Engine     │   │     os_detect.py OS       │   │  huggingface_ai.py  │  │
+│  │ (SSE Stream & Process)  │   │  (Linux / Termux / Root)  │   │ (5 Personas + Local)│  │
+│  └────────────┬────────────┘   └─────────────┬─────────────┘   └──────────┬──────────┘  │
+└───────────────┼──────────────────────────────┼────────────────────────────┼─────────────┘
+                │                              │                            │
+                ▼                              ▼                            ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                              SISTEMA OPERATIVO / TOOLKIT                                │
+│                                                                                         │
+│     [Nmap] [Sqlmap] [Anonsurf] [Hydra] [Metasploit] [Sublist3r] [Termux PRoot/TUR]      │
+└─────────────────────────────────────────────────────────────────────────────────────────┘
+```
 
-**Requisitos:**
-*   **OS:** Linux (Debian-based recomendado)
-*   **Python:** 3.10 o superior
-*   **Permisos:** Usuario con privilegios `sudo`
-*   **Espacio:** ~500MB para herramientas base
+---
 
-**Pasos:**
+## 🔥 Novedades y Componentes de esta Actualización (v2.0.0)
+
+### 1. 🌐 Página Dedicada y Menú Ejecutable Propio por Herramienta (`#tool/<tool_id>`)
+Cada una de las más de 200+ herramientas del framework cuenta ahora con su **propia página y menú interactivo exclusivo**:
+- **Router SPA por Hash**: Permite navegar entre la vista principal de grid y la página dedicada de cualquier herramienta (`#tool/tool_1_anonymously_surf`) sin recargar la página.
+- **Menú de Acciones de Herramienta**:
+  1. `▶ 1. Ejecutar / Configurar`: Acceso inmediato al panel de parámetros.
+  2. `📦 2. Instalar Herramienta`: Clonación de repositorio e instalación de dependencias en vivo.
+  3. `🔄 3. Actualizar Repositorio`: Actualización de código vía `git pull`.
+  4. `🌐 4. Documentación Oficial`: Enlace al repositorio original upstream.
+- **Banco de Trabajo & Editor de Parámetros**:
+  - **Campo de Objetivo (Target IP/URL/Host)**: Pre-llenado y sincronizado globalmente.
+  - **Presets Tácticos**: `Estándar`, `Agresivo (-A -T4)`, `Sigiloso (-sS -T2)` y `Manual`.
+  - **Generador de Comando Bash en Tiempo Real**: Visualización interactiva del comando exacto a ejecutar según los parámetros ajustados.
+  - **Terminal Embebida**: Consola dedicada en la página de la herramienta para ver los resultados en vivo.
+
+### 2. ⚡ Motor de Streaming de Salida SSE (`server.py` & `app.js`)
+- **Server-Sent Events (SSE)**: Transmisión en directo del stdout y stderr de los subprocesos línea por línea hacia el navegador.
+- **Búfer de Red Atómico (`app.js`)**: Solución completa para fragmentación de paquetes TCP/HTTP, garantizando que el streaming no pierda datos ni falle con fragmentos parciales.
+- **Sanitización de Privilegios**: Detección inteligente de entornos Root/Termux para omitir prefijos `sudo` redundantes cuando no existen en el sistema.
+
+### 3. 🧠 Escuadrón de IA de 5 Personas Especializadas
+La inteligencia de asistencia en ciberseguridad se divide en 5 agentes con roles tácticos definidos:
+- **🥷 Takizawa (Comandante & Chief Specialist)**: Estrategia global de pentesting, coordinación y liderazgo de misión.
+- **👻 Ghost (Reconocimiento Sigiloso & Evasión AV)**: Bypass de WAF/EDR, escaneo pasivo y maniobras encubiertas.
+- **🛡️ Aegis (Defensor & Respuesta a Incidentes)**: Hardening de servidores, análisis forense y mitigación de amenazas.
+- **🔍 Cipher (Auditor de Código & Criptografía)**: Análisis estático de código (SAST), detección de SQLi, XSS y fallos criptográficos.
+- **⚡ Spectre (Explotación & Payloads)**: Desarrollo de exploits, escalada de privilegios y ataques post-explotación.
+
+### 4. 🏢 War Room Multi-Agente
+- Panel de control interactivo que permite ingresar un objetivo (IP o Dominio) y desplegar simultáneamente a las 5 personas de IA para generar un **Informe Multi-Agente Coordinado** con recomendaciones de comandos ejecutables directamente en la terminal con un clic.
+
+### 5. 📱 Soporte Nativo para Termux (Android No-Root)
+- Detección automática del entorno Android (`$PREFIX`, `/data/data/com.termux`).
+- Suite de configuración No-Root mediante **PRoot (Kali Linux / Ubuntu)**.
+- Instalación de entorno gráfico **GUI (XFCE4 + VNC Server)**.
+- Integración con repositorios nativos **TUR (Termux User Repository)**.
+
+---
+
+## 📡 Documentación de la API REST / SSE
+
+El servidor backend expone los siguientes endpoints HTTP/JSON y streaming:
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/api/system` | Información de hardware, OS, CPU, RAM y estado de Egresado/Proxy IP. |
+| `GET` | `/api/categories` | Lista de categorías de herramientas con contadores de instalación. |
+| `GET` | `/api/tools` | Lista completa de herramientas con filtros de búsqueda y estado. |
+| `GET` | `/api/tools/<tool_id>` | Detalles completos y configuración de una herramienta específica. |
+| `POST` | `/api/tools/<tool_id>/run` | **SSE Stream**: Ejecuta la herramienta recibiendo `{ "args": "..." }`. |
+| `POST` | `/api/tools/<tool_id>/install` | **SSE Stream**: Ejecuta los comandos de instalación de la herramienta. |
+| `POST` | `/api/tools/<tool_id>/update` | **SSE Stream**: Ejecuta la actualización `git pull` de la herramienta. |
+| `POST` | `/api/exec` | **SSE Stream**: Ejecuta cualquier comando bash introducido en la terminal. |
+| `POST` | `/api/ai/chat` | Consulta a una persona específica de la IA de Pandora. |
+| `POST` | `/api/ai/agency-briefing` | Genera un informe multi-agente de las 5 personas para el War Room. |
+
+---
+
+## 🚀 Guía de Instalación y Despliegue
+
+### 🖥️ 1. En Linux (Kali Linux, Ubuntu, Debian, Parrot)
+
 ```bash
 # 1. Clonar el repositorio
 git clone https://github.com/TakizawaXD/Pandora.git
 cd Pandora
 
-# 2. Ejecutar el instalador automático
-sudo python3 install.py
+# 2. Instalar dependencias
+pip install -r requirements.txt
 
-# 3. Lanzar Pandora
-hackingtool
+# 3. Iniciar el Web Dashboard
+bash start_dashboard.sh
 ```
+
+Abre en tu navegador: `http://127.0.0.1:5000`
 
 ---
 
-### 📱 2. Instalación en Teléfono (Android - Termux)
+### 📱 2. En Termux (Android - Sin necesidad de Root)
 
-¡No necesitas ser usuario Root! Pandora está optimizado para funcionar en entornos **No-Root** usando PRoot.
+> **Recomendación:** Utiliza Termux instalado desde [F-Droid](https://f-droid.org/es/packages/com.termux/).
 
-**Requisitos:**
-*   **App:** [Termux](https://f-droid.org/es/packages/com.termux/) (Descárgalo desde F-Droid para evitar errores de Google Play)
-*   **Espacio:** ~1GB libre en memoria interna
-
-**Pasos en la terminal de Termux:**
 ```bash
-# 1. Actualizar repositorios y paquetes base
+# 1. Actualizar paquetes del sistema
 pkg update && pkg upgrade -y
-
-# 2. Instalar dependencias necesarias
 pkg install python git curl wget -y
 
-# 3. Clonar el proyecto
+# 2. Clonar repositorio
 git clone https://github.com/TakizawaXD/Pandora.git
 cd Pandora
 
-# 4. Instalar librerías de Python
+# 3. Instalar requerimientos y lanzar dashboard
 pip install -r requirements.txt
-
-# 5. Ejecutar Pandora
-python3 hackingtool.py
+bash start_dashboard.sh
 ```
 
-> [!TIP]
-> **Para usuarios de Termux:** Una vez dentro de Pandora, ve a la opción **22 (Termux Setup)** para configurar Ubuntu dentro de tu móvil y poder usar herramientas que normalmente pedirían root.
+---
+
+## 🗂️ Estructura del Proyecto
+
+```
+Pandora/
+├── server.py               # Servidor Flask principal, Endpoints REST y Motor SSE Stream
+├── core.py                 # Lógica base de HackingTool y colecciones CLI
+├── hackingtool.py          # Definiciones y catálogo de más de 200+ herramientas
+├── os_detect.py            # Módulo de detección de OS, Termux y administradores de paquetes
+├── start_dashboard.sh      # Launcher bash con verificación automática de entorno
+├── requirements.txt        # Dependencias de Python (Flask, Flask-CORS, requests, etc.)
+├── static/
+│   ├── css/
+│   │   └── style.css       # Estilos CSS Cyberpunk Dark Glassmorphism
+│   └── js/
+│       └── app.js          # Controlador SPA, Router por Hash, SSE Stream Buffer y AI Chat
+├── templates/
+│   └── index.html          # Estructura HTML5 de la aplicación SPA
+└── tools/                  # Módulos y scripts individuales por categoría
+    ├── anonsurf.py
+    ├── termux_support.py
+    └── ...
+```
 
 ---
 
-## ⚡ Comandos Rápidos de Pandora
+## ⚖️ Aviso Legal / Disclaimer
 
-| Comando | Acción |
-|:---:|---|
-| `/buscar` | Escribe `/` seguido de una palabra (ej: `/nmap`) para filtrar herramientas al instante. |
-| `q` o `exit` | Salir de Pandora desde cualquier menú. |
-| `99` | Volver al menú anterior. |
-| `97` | Instalar TODAS las herramientas de una categoría a la vez. |
-
----
-
-## 🎨 Características de la Versión PANDORA
-
-*   **Dashboard Inteligente**: Herramientas agrupadas por tipo de misión (Recon, Web, Redes, Termux).
-*   **Responsive UI**: El menú se adapta si usas una pantalla de PC o la pantalla estrecha de un teléfono.
-*   **Filtros Dinámicos**: Todas las categorías tienen su propio buscador interno.
-*   **Estado Visual**: Sabrás qué herramientas están instaladas con etiquetas claras de `[INSTALADO]` o `[PENDIENTE]`.
-
----
-
-## ⚖️ Aviso Legal
-
-> **Solo para pruebas de seguridad autorizadas.** El uso de este framework para atacar objetivos sin consentimiento previo es ilegal. El autor no se hace responsable del mal uso de estas herramientas.
+> **USO EXCLUSIVAMENTE ÉTICO Y AUTORIZADO.** Pandora Framework está diseñado únicamente para investigaciones de seguridad, pruebas de penetración autorizadas y educación. El uso de esta plataforma contra infraestructuras sin autorización previa es ilegal. El desarrollador no asume responsabilidad alguna por el uso indebido de este software.
 
 ---
 
 <div align="center">
-<b>Takizawa Mod — 2024</b><br>
-<i>"El conocimiento es poder, pero solo si se usa correctamente."</i>
+<b>Takizawa Mod — 2026</b><br>
+<i>"El conocimiento es poder, pero solo si se usa con un propósito."</i>
 </div>

@@ -14,12 +14,24 @@
 # ──────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
-REPO_URL="https://github.com/Z4nzu/hackingtool.git"
-INSTALL_DIR="/usr/share/hackingtool"
-BIN_PATH="/usr/bin/hackingtool"
-CONFIG_DIR="${SUDO_USER:+$(eval echo ~"$SUDO_USER")}/.hackingtool"
-# Fallback if not run via sudo
-: "${CONFIG_DIR:=$HOME/.hackingtool}"
+IS_TERMUX=0
+if [ -n "${PREFIX:-}" ] || [ -d "/data/data/com.termux" ]; then
+    IS_TERMUX=1
+fi
+
+if [ "$IS_TERMUX" -eq 1 ]; then
+    TERMUX_USR="${PREFIX:-/data/data/com.termux/files/usr}"
+    INSTALL_DIR="$TERMUX_USR/share/hackingtool"
+    BIN_PATH="$TERMUX_USR/bin/hackingtool"
+    PANDORA_BIN="$TERMUX_USR/bin/pandora"
+    CONFIG_DIR="$HOME/.hackingtool"
+else
+    INSTALL_DIR="/usr/share/hackingtool"
+    BIN_PATH="/usr/bin/hackingtool"
+    PANDORA_BIN="/usr/bin/pandora"
+    CONFIG_DIR="${SUDO_USER:+$(eval echo ~"$SUDO_USER")}/.hackingtool"
+    : "${CONFIG_DIR:=$HOME/.hackingtool}"
+fi
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -34,17 +46,24 @@ warn()  { echo -e "${YELLOW}[!]${RESET} $1"; }
 fail()  { echo -e "${RED}[✘]${RESET} $1"; exit 1; }
 
 # ── Root check ────────────────────────────────────────────────────────────────
-if [ "$(id -u)" -ne 0 ]; then
-    fail "This installer must be run as root.\n    Usage: curl -sSL <url> | ${BOLD}sudo${RESET} bash"
+if [ "$IS_TERMUX" -eq 0 ] && [ "$(id -u)" -ne 0 ]; then
+    fail "This installer must be run as root on Linux.\n    Usage: curl -sSL <url> | ${BOLD}sudo${RESET} bash"
 fi
 
 echo ""
-echo -e "${BOLD}${CYAN}  ⚔  HackingTool Installer${RESET}"
+echo -e "${BOLD}${CYAN}  ⚔  Pandora / HackingTool Installer${RESET}"
 echo -e "  ─────────────────────────────────────"
+if [ "$IS_TERMUX" -eq 1 ]; then
+    info "Environment: ${BOLD}Termux (Android)${RESET} — No-Root installation enabled"
+fi
 echo ""
 
 # ── Detect package manager ────────────────────────────────────────────────────
-if command -v apt-get &>/dev/null; then
+if [ "$IS_TERMUX" -eq 1 ] || command -v pkg &>/dev/null; then
+    PKG_MGR="pkg"
+    PKG_UPDATE="pkg update -y"
+    PKG_INSTALL="pkg install -y"
+elif command -v apt-get &>/dev/null; then
     PKG_MGR="apt-get"
     PKG_UPDATE="apt-get update -qq"
     PKG_INSTALL="apt-get install -y -qq"
@@ -61,7 +80,7 @@ elif command -v brew &>/dev/null; then
     PKG_UPDATE="true"
     PKG_INSTALL="brew install"
 else
-    fail "No supported package manager found (need apt-get, pacman, dnf, or brew)."
+    fail "No supported package manager found (need pkg, apt-get, pacman, dnf, or brew)."
 fi
 info "Package manager: ${BOLD}$PKG_MGR${RESET}"
 
@@ -121,14 +140,15 @@ info "Installing Python dependencies..."
 "$INSTALL_DIR/venv/bin/pip" install --quiet -r "$INSTALL_DIR/requirements.txt" 2>/dev/null
 ok "Dependencies installed"
 
-# ── Create launcher ──────────────────────────────────────────────────────────
-cat > "$BIN_PATH" << 'LAUNCHER'
+# ── Create launchers ─────────────────────────────────────────────────────────
+cat > "$BIN_PATH" << LAUNCHER
 #!/bin/bash
-source "/usr/share/hackingtool/venv/bin/activate"
-python3 "/usr/share/hackingtool/hackingtool.py" "$@"
+source "$INSTALL_DIR/venv/bin/activate"
+python3 "$INSTALL_DIR/hackingtool.py" "\$@"
 LAUNCHER
 chmod 755 "$BIN_PATH"
-ok "Launcher installed at $BIN_PATH"
+cp "$BIN_PATH" "$PANDORA_BIN" 2>/dev/null || chmod 755 "$PANDORA_BIN" 2>/dev/null || true
+ok "Launchers installed at $BIN_PATH and $PANDORA_BIN"
 
 # ── User directories ─────────────────────────────────────────────────────────
 mkdir -p "$CONFIG_DIR/tools"

@@ -22,7 +22,7 @@ from rich.text import Text
 from rich import box
 
 from constants import (
-    REPO_URL, APP_INSTALL_DIR, APP_BIN_PATH,
+    REPO_URL, APP_INSTALL_DIR, APP_BIN_PATH, APP_PANDORA_BIN_PATH,
     VERSION, VERSION_DISPLAY,
     USER_CONFIG_DIR, USER_TOOLS_DIR, USER_CONFIG_FILE,
     DEFAULT_CONFIG,
@@ -35,12 +35,14 @@ VENV_DIR_NAME = "venv"
 REQUIREMENTS   = "requirements.txt"
 
 
-# ── Privilege check ────────────────────────────────────────────────────────────
-
 def check_root():
+    if CURRENT_OS.is_termux:
+        console.print("[info]Termux environment detected — proceeding in No-Root mode.[/info]")
+        return
+
     if os.geteuid() != 0:
         console.print(Panel(
-            "[error]This installer must be run as root.\n"
+            "[error]This installer must be run as root on Linux.\n"
             "Use: [bold]sudo python3 install.py[/bold][/error]",
             border_style="red",
         ))
@@ -199,10 +201,20 @@ def create_launcher():
         f'python3 "{APP_INSTALL_DIR / "hackingtool.py"}" "$@"\n'
     )
     launcher.chmod(0o755)
+    
     if APP_BIN_PATH.exists():
-        APP_BIN_PATH.unlink()
-    shutil.move(str(launcher), str(APP_BIN_PATH))
-    console.print(f"[success]✔ Launcher installed at {APP_BIN_PATH}[/success]")
+        try: APP_BIN_PATH.unlink()
+        except Exception: pass
+    shutil.copy(str(launcher), str(APP_BIN_PATH))
+    APP_BIN_PATH.chmod(0o755)
+
+    if APP_PANDORA_BIN_PATH.exists():
+        try: APP_PANDORA_BIN_PATH.unlink()
+        except Exception: pass
+    shutil.copy(str(launcher), str(APP_PANDORA_BIN_PATH))
+    APP_PANDORA_BIN_PATH.chmod(0o755)
+
+    console.print(f"[success]✔ Launchers installed at {APP_BIN_PATH} and {APP_PANDORA_BIN_PATH}[/success]")
 
 
 # ── User directories ───────────────────────────────────────────────────────────

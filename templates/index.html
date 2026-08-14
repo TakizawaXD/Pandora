@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PANDORA FRAMEWORK — Web Dashboard</title>
+  
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- Navbar Header -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-logo">P</div>
+      <div class="brand-info">
+        <h1>PANDORA FRAMEWORK</h1>
+        <p>MOD BY TAKIZAWA | v2.0.0 WEB DASHBOARD</p>
+      </div>
+    </div>
+
+    <div class="navbar-center">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Buscar herramienta, comando o categoría... (Presione '/' para buscar)">
+        <span class="search-shortcut">/</span>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <div class="sys-badge egress-badge" id="egressIpBadge" title="IP de Egresado / Proxy Status">
+        <span class="status-dot" style="background: var(--color-green); box-shadow: 0 0 8px var(--color-green);"></span>
+        <span id="egressIpText">IP: 127.0.0.1 (SEG)</span>
+      </div>
+
+      <div class="theme-swatch-group">
+        <span class="theme-swatch active" data-theme="magenta" title="Magenta Takizawa" style="background: #ff007f;"></span>
+        <span class="theme-swatch" data-theme="emerald" title="Storm Emerald" style="background: #00ff88;"></span>
+        <span class="theme-swatch" data-theme="crimson" title="Ember Crimson" style="background: #ff3366;"></span>
+        <span class="theme-swatch" data-theme="void" title="Void Purple" style="background: #a855f7;"></span>
+      </div>
+
+      <div class="sys-badge">
+        <span class="status-dot"></span>
+        <span id="sysInfoText">Cargando Sistema...</span>
+      </div>
+      <div class="sys-badge" style="border-color: rgba(255, 0, 127, 0.3); color: var(--color-magenta);">
+        <i class="fa-regular fa-clock"></i>
+        <span id="clockText">00:00:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="main-wrapper">
+
+    <!-- Sidebar Categories -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">
+          <span>Categorías de Misión</span>
+          <span id="catTotalBadge" class="cat-count">0</span>
+        </div>
+        <div class="category-list" id="categoryList">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+
+      <!-- Top Stats Row -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--color-magenta);">
+            <i class="fa-solid fa-cubes"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="statTotalTools">0</div>
+            <div class="stat-label">Herramientas Totales</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--color-green);">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="statInstalledTools">0</div>
+            <div class="stat-label">Instaladas Localmente</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--color-yellow);">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="statPendingTools">0</div>
+            <div class="stat-label">Pendientes</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--color-cyan);">
+            <i class="fa-solid fa-terminal"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="statCategories">0</div>
+            <div class="stat-label">Categorías</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Dashboard Grid View Container -->
+      <div id="dashboardGridView">
+        <!-- Filter Bar -->
+        <section class="filter-bar">
+          <div class="pill-filters" id="statusFilters">
+            <button class="pill active" data-status="all">Todas</button>
+            <button class="pill" data-status="installed">Instaladas</button>
+            <button class="pill" data-status="pending">Pendientes</button>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-primary" id="btnAgencyWarRoom" style="background: linear-gradient(135deg, #ff007f, #8a2be2); border: none; font-weight: 700;">
+              <i class="fa-solid fa-user-shield"></i> WAR ROOM AGENCIA IA
+            </button>
+            <button class="btn btn-primary" id="btnToggleAIChat" style="background: linear-gradient(135deg, var(--color-cyan), var(--color-violet)); border: none;">
+              <i class="fa-solid fa-brain"></i> PANDORA AI
+            </button>
+            <button class="btn btn-secondary" id="btnRefresh">
+              <i class="fa-solid fa-rotate"></i> Actualizar
+            </button>
+          </div>
+        </section>
+
+        <!-- Tools Grid -->
+        <section class="tools-grid" id="toolsGrid" style="margin-top: 1rem;">
+          <!-- Tool Cards injected by app.js -->
+        </section>
+      </div>
+
+      <!-- Dedicated Tool Workspace Page View Container -->
+      <div id="toolPageView" class="hidden">
+        <!-- Breadcrumb Bar -->
+        <div class="tool-page-nav">
+          <button class="btn btn-secondary" id="btnBackToDashboard" style="gap: 0.5rem;">
+            <i class="fa-solid fa-arrow-left"></i> Volver al Dashboard
+          </button>
+          <div class="tool-breadcrumb" id="toolPageBreadcrumb">
+            <span style="color: var(--text-muted);">Categoría</span> / <strong style="color: var(--color-cyan);">Herramienta</strong>
+          </div>
+        </div>
+
+        <div class="tool-page-layout">
+          <!-- Left Column: Tool Specs & Actions Menu -->
+          <div class="tool-page-sidebar">
+            <div class="sidebar-card">
+              <div class="tool-page-badge-row">
+                <span class="badge-status" id="tpBadgeStatus">DESCONOCIDO</span>
+                <span class="tag-badge" id="tpCategoryBadge">Categoría</span>
+              </div>
+
+              <h2 id="tpTitle" class="tool-page-title">Título de Herramienta</h2>
+              <p id="tpDesc" class="tool-page-desc">Descripción detallada...</p>
+
+              <!-- Dedicated Tool Action Menu -->
+              <div class="tool-page-menu-section">
+                <div class="sidebar-title" style="margin-top: 1rem; color: var(--color-cyan);">
+                  <span>Menú de la Herramienta</span>
+                </div>
+                <div class="tool-menu-list">
+                  <button class="tool-menu-btn active" id="tpMenuActionRun">
+                    <i class="fa-solid fa-play" style="color: var(--color-green);"></i>
+                    <div>
+                      <strong>1. Ejecutar / Configurar</strong>
+                      <span>Lanzar con opciones avanzadas</span>
+                    </div>
+                  </button>
+                  <button class="tool-menu-btn" id="tpMenuActionInstall">
+                    <i class="fa-solid fa-download" style="color: var(--color-magenta);"></i>
+                    <div>
+                      <strong>2. Instalar Herramienta</strong>
+                      <span>Clonar e instalar dependencias</span>
+                    </div>
+                  </button>
+                  <button class="tool-menu-btn" id="tpMenuActionUpdate">
+                    <i class="fa-solid fa-rotate" style="color: var(--color-yellow);"></i>
+                    <div>
+                      <strong>3. Actualizar Repositorio</strong>
+                      <span>Ejecutar git pull / upgrade</span>
+                    </div>
+                  </button>
+                  <button class="tool-menu-btn" id="tpMenuActionProject" target="_blank">
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="color: var(--color-cyan);"></i>
+                    <div>
+                      <strong>4. Documentación Oficial</strong>
+                      <span>Abrir repositorio original</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Parameter Editor & Live Workbench Terminal -->
+          <div class="tool-page-workspace">
+            <!-- Parameters Box -->
+            <div class="sidebar-card" style="margin-bottom: 1rem;">
+              <div class="sidebar-title">
+                <span>Panel de Parámetros & Banderas Tácticas</span>
+              </div>
+              <div class="tool-param-form">
+                <div class="form-group">
+                  <label><i class="fa-solid fa-crosshairs"></i> Objetivo (Target IP / Host / URL):</label>
+                  <input type="text" id="tpTargetInput" placeholder="Ej: 127.0.0.1 o target.com" value="127.0.0.1">
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fa-solid fa-sliders"></i> Presets Tácticos:</label>
+                  <div class="preset-chips-row">
+                    <button class="pill active" data-preset="default">Estándar (Default)</button>
+                    <button class="pill" data-preset="aggressive">Agresivo (-A -T4 -p-)</button>
+                    <button class="pill" data-preset="stealth">Sigiloso / Evasión</button>
+                    <button class="pill" data-preset="custom">Manual / Banderas</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fa-solid fa-terminal"></i> Argumentos / Banderas Adicionales:</label>
+                  <input type="text" id="tpCustomFlagsInput" placeholder="Ej: --script=vuln -T4 --batch">
+                </div>
+
+                <div class="cmd-preview-box">
+                  <span class="cmd-preview-title"><i class="fa-solid fa-code"></i> Comando A Ejecutar:</span>
+                  <code id="tpCmdPreviewText">sudo anonsurf start</code>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                  <button class="btn btn-primary" id="tpBtnExecute" style="flex: 2; padding: 0.75rem; font-size: 0.9rem; background: linear-gradient(135deg, var(--color-magenta), var(--color-cyan)); border: none;">
+                    <i class="fa-solid fa-bolt-lightning"></i> EJECUTAR EN PÁGINA DE HERRAMIENTA
+                  </button>
+                  <button class="btn btn-secondary" id="tpBtnCopyCmd" style="flex: 1;">
+                    <i class="fa-solid fa-copy"></i> Copiar Comando
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Embedded Workspace Terminal -->
+            <div class="sidebar-card">
+              <div class="sidebar-title">
+                <span>Consola de Salida de Herramienta</span>
+                <span id="tpExecStatusText" style="font-size: 0.75rem; color: var(--color-green);">LISTO</span>
+              </div>
+              <div class="terminal-body" id="tpTerminalOutput" style="height: 320px; border-radius: var(--radius-sm);">
+[SYSTEM] Página interactiva de herramienta lista. Seleccione opciones o presione 'EJECUTAR'.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+<!-- Agency War Room Modal -->
+<div class="warroom-modal-overlay hidden" id="warroomModal">
+  <div class="warroom-card">
+    <div class="warroom-header">
+      <div class="warroom-title">
+        <i class="fa-solid fa-building-shield" style="color: var(--color-magenta);"></i>
+        <span>AGENCIA DE CIBERSEGURIDAD PANDORA — WAR ROOM MULTI-AGENTE</span>
+      </div>
+      <button class="btn btn-icon" id="btnCloseWarRoom"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="warroom-target-bar">
+      <input type="text" id="warroomTargetInput" placeholder="Ingresa objetivo de la Agencia (ej. 192.168.1.100 o target.com)...">
+      <input type="text" id="warroomMissionInput" placeholder="Misión de auditoría..." value="Pentesting Integral y Evaluación de Riesgos">
+      <button class="btn btn-primary" id="btnLaunchWarRoom" style="background: var(--color-magenta); color: #fff;">
+        <i class="fa-solid fa-person-military-pointing"></i> DESPLEGAR AGENCIA
+      </button>
+    </div>
+
+    <div class="warroom-body" id="warroomOutput">
+      <div style="text-align: center; color: var(--text-muted); padding: 3rem;">
+        <i class="fa-solid fa-users-viewfinder" style="font-size: 3rem; margin-bottom: 1rem; color: var(--color-cyan);"></i>
+        <p>Ingresa un objetivo arriba y haz clic en <strong>DESPLEGAR AGENCIA</strong> para que las 5 personas de IA preparen el informe multi-agente en paralelo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating AI Assistant Drawer / Modal -->
+<div class="ai-drawer collapsed" id="aiDrawer">
+  <div class="ai-header">
+    <div class="ai-title">
+      <i class="fa-solid fa-users-gear" style="color: var(--color-magenta);"></i>
+      <span>ESCUADRÓN DE IA PANDORA (5 PERSONAS)</span>
+    </div>
+    <button class="btn btn-icon" id="btnCloseAI" title="Cerrar Asistente">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- Persona Selection Bar -->
+  <div class="persona-selector-bar" id="personaSelectorTabs">
+    <!-- Populated by app.js -->
+  </div>
+
+  <!-- Active Persona Info Banner -->
+  <div class="active-persona-banner" id="activePersonaBanner">
+    <div class="ap-info">
+      <span class="ap-badge" id="apBadge"><i class="fa-solid fa-user-ninja"></i> TAKIZAWA</span>
+      <span class="ap-task" id="apTask">Comandante & Estratega Chief</span>
+    </div>
+  </div>
+
+  <div class="ai-body" id="aiChatOutput">
+    <div class="ai-msg bot" style="border-left: 3px solid #ff007f;">
+      <div class="msg-author" style="color: #ff007f;">
+        <i class="fa-solid fa-user-ninja"></i> <strong>Takizawa (Comandante)</strong>
+      </div>
+      <div class="msg-content">
+        ¡Escuadrón Pandora listo! He dividido la inteligencia en 5 personas especializadas (Takizawa, Ghost, Aegis, Cipher, Spectre). Selecciona un especialista arriba o haz tu consulta directamente.
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-input-row">
+    <input type="text" id="aiInput" placeholder="Consulta al especialista seleccionado (ej. ¿Cómo evadir AV con Ghost?)...">
+    <button class="btn btn-primary" id="btnSendAI" style="flex: 0 0 auto; background: var(--color-magenta); color: #fff;">
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Bottom Floating Interactive Terminal Drawer -->
+  <div class="terminal-drawer" id="terminalDrawer">
+    <div class="terminal-header" id="terminalHeader">
+      <div class="terminal-title">
+        <i class="fa-solid fa-terminal"></i>
+        <span>PANDORA CYBER TERMINAL EXECUTOR</span>
+      </div>
+      <div class="terminal-controls">
+        <button class="btn btn-icon" id="btnClearTerminal" title="Limpiar Consola">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button class="btn btn-icon" id="btnToggleTerminal" title="Minimizar / Expandir">
+          <i class="fa-solid fa-chevron-down" id="toggleTerminalIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="terminal-body" id="terminalOutput">
+[SYSTEM] Pandora Web Dashboard Terminal initialized.
+[SYSTEM] Presione 'Ejecutar' en cualquier herramienta o use el prompt inferior para ejecutar comandos.
+    </div>
+
+    <div class="terminal-input-row">
+      <span class="terminal-prompt">pandora@TAKIZAWA:~$</span>
+      <input type="text" id="terminalInput" placeholder="Escriba un comando (ej: nmap -sV 127.0.0.1, whois, etc)...">
+      <button class="btn btn-primary" id="btnRunTerminalInput" style="flex: 0 0 auto;">
+        <i class="fa-solid fa-play"></i> Ejecutar
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- JS Application Code -->
+<script src="/static/js/app.js"></script>
+</body>
+</html>

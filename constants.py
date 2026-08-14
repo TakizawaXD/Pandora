@@ -23,20 +23,31 @@ USER_TOOLS_DIR   = USER_CONFIG_DIR / "tools"
 USER_CONFIG_FILE = USER_CONFIG_DIR / "config.json"
 USER_LOG_FILE    = USER_CONFIG_DIR / f"{REPO_NAME}.log"
 
-# ── System install paths (set per OS) ─────────────────────────────────────────
+# ── System install paths (set per OS & Termux) ─────────────────────────────────
+import os
 _system = platform.system()
+_prefix = os.environ.get("PREFIX", "")
+_is_termux = "com.termux" in _prefix or os.path.exists("/data/data/com.termux")
 
-if _system == "Darwin":
+if _is_termux:
+    termux_prefix = Path(_prefix) if _prefix else Path("/data/data/com.termux/files/usr")
+    APP_INSTALL_DIR = termux_prefix / "share" / REPO_NAME
+    APP_BIN_PATH    = termux_prefix / "bin" / REPO_NAME
+    APP_PANDORA_BIN_PATH = termux_prefix / "bin" / "pandora"
+elif _system == "Darwin":
     # macOS — Homebrew convention
     APP_INSTALL_DIR = Path("/usr/local/share") / REPO_NAME
     APP_BIN_PATH    = Path("/usr/local/bin")   / REPO_NAME
+    APP_PANDORA_BIN_PATH = Path("/usr/local/bin") / "pandora"
 elif _system == "Linux":
     APP_INSTALL_DIR = Path("/usr/share") / REPO_NAME
     APP_BIN_PATH    = Path("/usr/bin")   / REPO_NAME
+    APP_PANDORA_BIN_PATH = Path("/usr/bin") / "pandora"
 else:
     # Fallback (Windows, FreeBSD, etc.)
     APP_INSTALL_DIR = USER_CONFIG_DIR / "app"
     APP_BIN_PATH    = USER_CONFIG_DIR / "bin" / REPO_NAME
+    APP_PANDORA_BIN_PATH = USER_CONFIG_DIR / "bin" / "pandora"
 
 # ── UI theme ──────────────────────────────────────────────────────────────────
 THEME_PRIMARY  = "bold magenta"

@@ -183,3 +183,11 @@ pyvenv.cfg
 pip-selfcheck.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python,venv
+
+# Cloned Pandora Tools
+StegoCracker/
+kali-anonsurf/
+multitor/
+theHarvester/
+volatility3/
+wafw00f/

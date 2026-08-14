@@ -16,6 +16,19 @@ class OSInfo:
     is_wsl: bool          = False  # Windows Subsystem for Linux
     arch: str             = ""     # "x86_64", "aarch64", "arm64"
 
+    @property
+    def is_termux(self) -> bool:
+        import os
+        return self.distro_id == "termux" or "com.termux" in os.environ.get("PREFIX", "") or os.path.exists("/data/data/com.termux")
+
+    @property
+    def system_pretty(self) -> str:
+        if self.is_termux:
+            return "Termux (Android)"
+        if self.is_wsl:
+            return f"WSL ({self.distro_id.capitalize()})"
+        return f"{self.system.capitalize()} ({self.distro_id.capitalize()})" if self.distro_id else self.system.capitalize()
+
 
 def detect() -> OSInfo:
     """
@@ -36,34 +49,42 @@ def detect() -> OSInfo:
         arch    = platform.machine(),
     )
 
-    # ── Linux-specific ─────────────────────────────────────────────────────────
+    # ── Linux & Termux-specific ───────────────────────────────────────────────
     if system == "linux":
+        # Detect Termux
+        if "com.termux" in os.environ.get("PREFIX", "") or os.path.exists("/data/data/com.termux"):
+            info.distro_id = "termux"
+            info.distro_like = "debian"
+            info.pkg_manager = "pkg"
+
         # Detect WSL
         try:
             info.is_wsl = "microsoft" in Path("/proc/version").read_text().lower()
         except (FileNotFoundError, PermissionError):
             pass
 
-        # Read /etc/os-release (standard on all modern distros)
-        os_release: dict[str, str] = {}
-        for path in ("/etc/os-release", "/usr/lib/os-release"):
-            try:
-                for line in Path(path).read_text().splitlines():
-                    k, _, v = line.partition("=")
-                    os_release[k.strip()] = v.strip().strip('"')
-                break
-            except FileNotFoundError:
-                continue
+        if info.distro_id != "termux":
+            # Read /etc/os-release (standard on all modern distros)
+            os_release: dict[str, str] = {}
+            for path in ("/etc/os-release", "/usr/lib/os-release"):
+                try:
+                    for line in Path(path).read_text().splitlines():
+                        k, _, v = line.partition("=")
+                        os_release[k.strip()] = v.strip().strip('"')
+                    break
+                except FileNotFoundError:
+                    continue
 
-        info.distro_id      = os_release.get("ID", "").lower()
-        info.distro_like    = os_release.get("ID_LIKE", "").lower()
-        info.distro_version = os_release.get("VERSION_ID", "")
+            info.distro_id      = os_release.get("ID", "").lower()
+            info.distro_like    = os_release.get("ID_LIKE", "").lower()
+            info.distro_version = os_release.get("VERSION_ID", "")
 
     # ── Package manager detection (in priority order) ──────────────────────────
-    for mgr in ("apt-get", "pacman", "dnf", "zypper", "apk", "brew", "pkg"):
-        if shutil.which(mgr):
-            info.pkg_manager = mgr
-            break
+    if not info.pkg_manager:
+        for mgr in ("pkg", "apt-get", "pacman", "dnf", "zypper", "apk", "brew"):
+            if shutil.which(mgr):
+                info.pkg_manager = mgr
+                break
 
     return info
 
@@ -103,7 +124,7 @@ REQUIRED_PACKAGES: dict[str, list[str]] = {
                 "ruby", "golang", "php", "java-17-openjdk-headless"],
     "zypper":  ["git", "python3-pip", "curl", "wget", "ruby", "go", "php"],
     "brew":    ["git", "python3", "curl", "wget", "ruby", "go", "php"],
-    "pkg":     ["git", "python3", "py39-pip", "curl", "wget", "ruby", "go", "php83"],
+    "pkg":     ["git", "python", "curl", "wget", "ruby", "golang", "php", "openjdk-17", "tur-repo"],
 }
 
 
