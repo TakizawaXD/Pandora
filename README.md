@@ -1,21 +1,61 @@
 <div align="center">
 
-# 🌌 PANDORA FRAMEWORK — v2.0.0 WEB DASHBOARD & AI WAR ROOM
-### 🛠 Mod by TAKIZAWA | Elite Cybersecurity Operational Hub
+# 🌌 PANDORA PRIME — v3.0.0 PANEL DE CONTROL & AI WAR ROOM
+### 🛡 Suite de Ciberseguridad | Panel Web Tipo Aplicación
 
-<p><b>Advanced All-in-One Cybersecurity Suite, Multi-Agent AI War Room & Interactive Tool Workspaces</b></p>
+<p><b>Suite de Ciberseguridad Todo-en-Uno, War Room Multi-Agente de IA y Espacios de Trabajo Interactivos por Herramienta</b></p>
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Backend-Flask_SSE-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![JS SPA](https://img.shields.io/badge/Frontend-Vanilla_JS_SPA-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/)
-[![Termux](https://img.shields.io/badge/Mobile-Termux_Supported-orange?style=for-the-badge&logo=termux&logoColor=white)](#)
+[![Responsive](https://img.shields.io/badge/UI-Responsive_Mobile_App-00f3ff?style=for-the-badge)](#)
 [![AI Agency](https://img.shields.io/badge/AI-5_Specialized_Personas-ff007f?style=for-the-badge)](#)
 
 ---
 
-**PANDORA FRAMEWORK** es una plataforma integral de ciberseguridad, pentesting y respuesta a incidentes rediseñada sobre la base de `hackingtool`. Esta actualización v2.0.0 transforma el conjunto de herramientas en un **Dashboard Web interactivo con arquitectura SPA (Single Page Application)**, **Páginas y Menús Dedicados para cada herramienta**, **Asistente de IA con 5 Personas Especializadas**, **War Room Multi-Agente** y **Streaming de Ejecución en Tiempo Real** optimizado para Linux y Termux (Android).
+**PANDORA PRIME** es una plataforma integral de ciberseguridad, pentesting y respuesta a incidentes rediseñada sobre la base de `hackingtool`. La edición **v3.0.0 Prime** moderniza por completo el frontend: **todo funciona con botones** (sin escribir comandos a mano), una **estética tecnológica tipo HUD**, un **modal de consola** para la salida de ejecución en vivo, **instalación por herramienta** y un **rediseño responsive que funciona como una aplicación móvil** (menú lateral deslizante + barra de navegación inferior). Mantiene el **Asistente de IA con 5 Personas**, el **War Room Multi-Agente** y el **Streaming SSE en Tiempo Real**.
 
 </div>
+
+---
+
+## 📸 Capturas
+
+<div align="center">
+
+### 🖥️ Panel de Control (Escritorio)
+<img src="images/prime/dashboard.jpg" alt="Pandora Prime — Dashboard" width="90%">
+
+### 🧰 Página Dedicada por Herramienta · Opciones con Botones
+<img src="images/prime/tool-page.jpg" alt="Pandora Prime — Página de herramienta" width="90%">
+
+### 🖳 Modal de Consola · Salida de Ejecución en Vivo (SSE)
+<img src="images/prime/console.jpg" alt="Pandora Prime — Consola de ejecución" width="90%">
+
+### 📱 Aplicación Móvil · Barra Inferior + Menú Lateral
+<img src="images/prime/mobile.jpg" alt="Pandora Prime — Vista móvil" width="300">
+
+</div>
+
+---
+
+## ⚡ Inicio Rápido (cualquier sistema operativo)
+
+```bash
+# 1. Clona el repositorio
+git clone https://github.com/TakizawaXD/Pandora.git
+cd Pandora
+
+# 2. Instala las dependencias de Python
+pip install -r requirements.txt
+
+# 3. Arranca el panel
+python server.py
+```
+
+Luego abre en tu navegador: **http://127.0.0.1:5000**
+
+> En Windows, si `git clone` falla por rutas largas, usa una carpeta corta (p. ej. `C:\Pandora`) o ejecuta antes `git config --global core.longpaths true`.
 
 ---
 
