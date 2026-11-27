@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PANDORA FRAMEWORK — Web Dashboard</title>
+  <title>PANDORA PRIME — Panel de Control</title>
   
   <!-- FontAwesome & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -15,11 +15,14 @@
 
   <!-- Navbar Header -->
   <header class="navbar">
+    <button class="mobile-menu-btn" id="btnMobileMenu" title="Categorías" aria-label="Abrir categorías">
+      <i class="fa-solid fa-bars"></i>
+    </button>
     <div class="brand">
       <div class="brand-logo">P</div>
       <div class="brand-info">
-        <h1>PANDORA FRAMEWORK</h1>
-        <p>MOD BY TAKIZAWA | v2.0.0 WEB DASHBOARD</p>
+        <h1>PANDORA PRIME</h1>
+        <p>SUITE DE CIBERSEGURIDAD | v3.0.0 PRIME EDITION</p>
       </div>
     </div>
 
@@ -58,11 +61,14 @@
   <!-- Main Layout -->
   <div class="main-wrapper">
 
-    <!-- Sidebar Categories -->
-    <aside class="sidebar">
+    <!-- Sidebar Categories (drawer on mobile) -->
+    <aside class="sidebar" id="sidebar">
       <div class="sidebar-card">
         <div class="sidebar-title">
           <span>Categorías de Misión</span>
+          <button class="drawer-close" id="btnCloseSidebar" title="Cerrar" aria-label="Cerrar categorías">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
           <span id="catTotalBadge" class="cat-count">0</span>
         </div>
         <div class="category-list" id="categoryList">
@@ -119,6 +125,44 @@
 
       <!-- Main Dashboard Grid View Container -->
       <div id="dashboardGridView">
+
+        <!-- Quick Start Guide (easy to use) -->
+        <section class="quickstart-banner" id="quickstartBanner">
+          <button class="quickstart-close" id="btnCloseQuickstart" title="Ocultar guía">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div class="quickstart-head">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <div>
+              <h2>Cómo usar Pandora Prime</h2>
+              <p>Todo funciona con botones. Solo 3 pasos.</p>
+            </div>
+          </div>
+          <div class="quickstart-steps">
+            <div class="qs-step">
+              <span class="qs-num">1</span>
+              <div>
+                <strong>Elige una herramienta</strong>
+                <span>Filtra por categoría y pulsa <em>Abrir Página</em> en cualquier tarjeta.</span>
+              </div>
+            </div>
+            <div class="qs-step">
+              <span class="qs-num">2</span>
+              <div>
+                <strong>Instálala si hace falta</strong>
+                <span>Si aparece <em>Instalar</em>, púlsalo una vez. Las ya instaladas se ejecutan directo.</span>
+              </div>
+            </div>
+            <div class="qs-step">
+              <span class="qs-num">3</span>
+              <div>
+                <strong>Ejecuta con un clic</strong>
+                <span>Selecciona un preset con botones y pulsa <em>Ejecutar</em>. Sin comandos a mano.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- Filter Bar -->
         <section class="filter-bar">
           <div class="pill-filters" id="statusFilters">
@@ -270,6 +314,29 @@
     </main>
   </div>
 
+  <!-- Mobile drawer overlay -->
+  <div class="drawer-overlay" id="sidebarOverlay"></div>
+
+  <!-- Mobile App Bottom Navigation -->
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-item active" data-nav="tools">
+      <i class="fa-solid fa-grip"></i>
+      <span>Herramientas</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="categories">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>Categorías</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Buscar</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="ai">
+      <i class="fa-solid fa-brain"></i>
+      <span>IA</span>
+    </button>
+  </nav>
+
 <!-- Agency War Room Modal -->
 <div class="warroom-modal-overlay hidden" id="warroomModal">
   <div class="warroom-card">
@@ -342,34 +409,27 @@
   </div>
 </div>
 
-<!-- Bottom Floating Interactive Terminal Drawer -->
-  <div class="terminal-drawer" id="terminalDrawer">
-    <div class="terminal-header" id="terminalHeader">
-      <div class="terminal-title">
-        <i class="fa-solid fa-terminal"></i>
-        <span>PANDORA CYBER TERMINAL EXECUTOR</span>
+<!-- Execution Console Modal (replaces the old bottom terminal) -->
+  <div class="console-modal-overlay hidden" id="consoleModal">
+    <div class="console-card">
+      <div class="console-header">
+        <div class="console-title">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span id="consoleTitle">Consola de Ejecución</span>
+        </div>
+        <div class="console-controls">
+          <span class="console-status" id="consoleStatus">LISTO</span>
+          <button class="btn btn-icon" id="btnClearConsole" title="Limpiar">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+          <button class="btn btn-icon" id="btnCloseConsole" title="Cerrar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
-      <div class="terminal-controls">
-        <button class="btn btn-icon" id="btnClearTerminal" title="Limpiar Consola">
-          <i class="fa-solid fa-trash-can"></i>
-        </button>
-        <button class="btn btn-icon" id="btnToggleTerminal" title="Minimizar / Expandir">
-          <i class="fa-solid fa-chevron-down" id="toggleTerminalIcon"></i>
-        </button>
+      <div class="terminal-body" id="consoleOutput">
+[SYSTEM] Pandora Prime listo. Las acciones de las herramientas se muestran aquí.
       </div>
-    </div>
-
-    <div class="terminal-body" id="terminalOutput">
-[SYSTEM] Pandora Web Dashboard Terminal initialized.
-[SYSTEM] Presione 'Ejecutar' en cualquier herramienta o use el prompt inferior para ejecutar comandos.
-    </div>
-
-    <div class="terminal-input-row">
-      <span class="terminal-prompt">pandora@TAKIZAWA:~$</span>
-      <input type="text" id="terminalInput" placeholder="Escriba un comando (ej: nmap -sV 127.0.0.1, whois, etc)...">
-      <button class="btn btn-primary" id="btnRunTerminalInput" style="flex: 0 0 auto;">
-        <i class="fa-solid fa-play"></i> Ejecutar
-      </button>
     </div>
   </div>
 

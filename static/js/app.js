@@ -1,6 +1,6 @@
 /**
- * PANDORA FRAMEWORK — WEB DASHBOARD APPLICATION JS
- * Mod by TAKIZAWA
+ * PANDORA PRIME — WEB DASHBOARD APPLICATION JS
+ * Suite de Ciberseguridad
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     systemInfo: null,
     categories: [],
     tools: [],
-    isTerminalCollapsed: false,
     activeEventSource: null
   };
 
@@ -30,14 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const elStatusFilters = document.getElementById('statusFilters');
   const elBtnRefresh = document.getElementById('btnRefresh');
 
-  // Terminal DOM
-  const elTerminalDrawer = document.getElementById('terminalDrawer');
-  const elTerminalOutput = document.getElementById('terminalOutput');
-  const elTerminalInput = document.getElementById('terminalInput');
-  const elBtnRunTerminalInput = document.getElementById('btnRunTerminalInput');
-  const elBtnClearTerminal = document.getElementById('btnClearTerminal');
-  const elBtnToggleTerminal = document.getElementById('btnToggleTerminal');
-  const elToggleTerminalIcon = document.getElementById('toggleTerminalIcon');
+  // Execution Console Modal DOM
+  const elConsoleModal = document.getElementById('consoleModal');
+  const elConsoleOutput = document.getElementById('consoleOutput');
+  const elConsoleTitle = document.getElementById('consoleTitle');
+  const elConsoleStatus = document.getElementById('consoleStatus');
+  const elBtnClearConsole = document.getElementById('btnClearConsole');
+  const elBtnCloseConsole = document.getElementById('btnCloseConsole');
 
   // ── Clock Updater ─────────────────────────────────────────────────────────────
   function updateClock() {
@@ -201,25 +199,35 @@ document.addEventListener('DOMContentLoaded', () => {
     elToolsGrid.innerHTML = html;
   }
 
-  // ── Terminal Streaming Handler ────────────────────────────────────────────────
+  // ── Execution Console Handler ─────────────────────────────────────────────────
   window.appendTerminalOutput = function(text, isError = false) {
     if (isError) {
-      elTerminalOutput.innerHTML += `<span style="color: var(--color-red);">${text}</span>`;
+      elConsoleOutput.innerHTML += `<span style="color: var(--color-red);">${text}</span>`;
     } else {
-      elTerminalOutput.innerHTML += text;
+      elConsoleOutput.innerHTML += text;
     }
-    elTerminalOutput.scrollTop = elTerminalOutput.scrollHeight;
+    elConsoleOutput.scrollTop = elConsoleOutput.scrollHeight;
   };
 
-  function expandTerminal() {
-    state.isTerminalCollapsed = false;
-    elTerminalDrawer.classList.remove('collapsed');
-    elToggleTerminalIcon.className = 'fa-solid fa-chevron-down';
+  function openConsole(title) {
+    if (elConsoleTitle && title) elConsoleTitle.textContent = title;
+    if (elConsoleStatus) {
+      elConsoleStatus.textContent = 'EJECUTANDO...';
+      elConsoleStatus.className = 'console-status running';
+    }
+    elConsoleModal.classList.remove('hidden');
+  }
+
+  function setConsoleDone() {
+    if (elConsoleStatus) {
+      elConsoleStatus.textContent = 'FINALIZADO';
+      elConsoleStatus.className = 'console-status done';
+    }
   }
 
   window.runStreamAPI = function(endpoint, title, payload = null) {
-    expandTerminal();
-    window.appendTerminalOutput(`\n\n════════════════════════════════════════════════════════════\n[PANDORA] Launching: ${title}\n════════════════════════════════════════════════════════════\n`);
+    openConsole(title);
+    window.appendTerminalOutput(`\n\n════════════════════════════════════════════════════════════\n[PANDORA PRIME] Ejecutando: ${title}\n════════════════════════════════════════════════════════════\n`);
 
     const options = {
       method: 'POST',
@@ -270,7 +278,8 @@ document.addEventListener('DOMContentLoaded', () => {
           reader.read().then(({ done, value }) => {
             if (done) {
               if (buffer.trim()) processMessage(buffer);
-              window.appendTerminalOutput(`\n[SYSTEM] Stream completed.\n`);
+              window.appendTerminalOutput(`\n[SYSTEM] Proceso completado.\n`);
+              setConsoleDone();
               fetchSystemInfo();
               fetchTools();
               return;
@@ -303,15 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.updateTool = function(toolId, title) {
     window.runStreamAPI(`/api/tools/${toolId}/update`, `UPDATE ${title}`, {});
   };
-
-  // Execute terminal input command
-  function executeCustomCommand() {
-    const cmd = elTerminalInput.value.trim();
-    if (!cmd) return;
-    elTerminalInput.value = '';
-
-    window.runStreamAPI('/api/exec', `EXEC ${cmd}`, { command: cmd });
-  }
 
   // ── AI Copilot 5 Personas Integration ──────────────────────────────────────
   const elAiDrawer = document.getElementById('aiDrawer');
@@ -477,11 +477,10 @@ document.addEventListener('DOMContentLoaded', () => {
     elAiChatOutput.scrollTop = elAiChatOutput.scrollHeight;
   }
 
-  // Quick Command Executor Helper
+  // Quick Command Executor Helper (shows output in the console modal)
   window.quickExecuteCommand = function(cmd) {
     if (!cmd) return;
-    elTerminalInput.value = cmd;
-    executeCustomCommand();
+    window.runStreamAPI('/api/exec', `Comando: ${cmd}`, { command: cmd });
   };
 
   if (elBtnToggleAIChat) elBtnToggleAIChat.addEventListener('click', toggleAIDrawer);
@@ -493,6 +492,71 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ── Quick Start Guide (easy onboarding) ───────────────────────────────────────
+  const elQuickstartBanner = document.getElementById('quickstartBanner');
+  const elBtnCloseQuickstart = document.getElementById('btnCloseQuickstart');
+  if (elQuickstartBanner && localStorage.getItem('pandoraPrimeHideGuide') === '1') {
+    elQuickstartBanner.style.display = 'none';
+  }
+  if (elBtnCloseQuickstart) {
+    elBtnCloseQuickstart.addEventListener('click', () => {
+      elQuickstartBanner.style.display = 'none';
+      localStorage.setItem('pandoraPrimeHideGuide', '1');
+    });
+  }
+
+  // ── Mobile App Controller (drawer + bottom nav) ───────────────────────────────
+  const elSidebar = document.getElementById('sidebar');
+  const elSidebarOverlay = document.getElementById('sidebarOverlay');
+  const elBtnMobileMenu = document.getElementById('btnMobileMenu');
+  const elBtnCloseSidebar = document.getElementById('btnCloseSidebar');
+  const elMobileNav = document.getElementById('mobileNav');
+
+  function openSidebar() {
+    if (!elSidebar) return;
+    elSidebar.classList.add('open');
+    elSidebarOverlay.classList.add('show');
+    document.body.classList.add('no-scroll');
+  }
+  function closeSidebar() {
+    if (!elSidebar) return;
+    elSidebar.classList.remove('open');
+    elSidebarOverlay.classList.remove('show');
+    document.body.classList.remove('no-scroll');
+  }
+  if (elBtnMobileMenu) elBtnMobileMenu.addEventListener('click', openSidebar);
+  if (elBtnCloseSidebar) elBtnCloseSidebar.addEventListener('click', closeSidebar);
+  if (elSidebarOverlay) elSidebarOverlay.addEventListener('click', closeSidebar);
+  // Close the drawer after choosing a category on mobile
+  if (elCategoryList) {
+    elCategoryList.addEventListener('click', () => {
+      if (window.innerWidth <= 768) closeSidebar();
+    });
+  }
+
+  if (elMobileNav) {
+    elMobileNav.querySelectorAll('.mobile-nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const nav = item.dataset.nav;
+        elMobileNav.querySelectorAll('.mobile-nav-item').forEach(b => b.classList.remove('active'));
+        item.classList.add('active');
+        if (nav === 'categories') {
+          openSidebar();
+        } else if (nav === 'search') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (elSearchInput) elSearchInput.focus();
+        } else if (nav === 'ai') {
+          const aiDrawer = document.getElementById('aiDrawer');
+          if (aiDrawer && aiDrawer.classList.contains('collapsed')) {
+            document.getElementById('btnToggleAIChat').click();
+          }
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
   // ── Event Listeners ───────────────────────────────────────────────────────────
   elSearchInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value.trim();
@@ -500,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== elSearchInput && document.activeElement !== elTerminalInput && document.activeElement !== elAiInput) {
+    if (e.key === '/' && document.activeElement !== elSearchInput && document.activeElement !== elAiInput) {
       e.preventDefault();
       elSearchInput.focus();
     }
@@ -521,25 +585,22 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchTools();
   });
 
-  elBtnRunTerminalInput.addEventListener('click', executeCustomCommand);
-  elTerminalInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') executeCustomCommand();
-  });
-
-  elBtnClearTerminal.addEventListener('click', () => {
-    elTerminalOutput.innerHTML = '[SYSTEM] Terminal logs cleared.\n';
-  });
-
-  elBtnToggleTerminal.addEventListener('click', () => {
-    state.isTerminalCollapsed = !state.isTerminalCollapsed;
-    if (state.isTerminalCollapsed) {
-      elTerminalDrawer.classList.add('collapsed');
-      elToggleTerminalIcon.className = 'fa-solid fa-chevron-up';
-    } else {
-      elTerminalDrawer.classList.remove('collapsed');
-      elToggleTerminalIcon.className = 'fa-solid fa-chevron-down';
-    }
-  });
+  // Execution Console Modal controls
+  if (elBtnClearConsole) {
+    elBtnClearConsole.addEventListener('click', () => {
+      elConsoleOutput.innerHTML = '[SYSTEM] Consola limpiada.\n';
+    });
+  }
+  if (elBtnCloseConsole) {
+    elBtnCloseConsole.addEventListener('click', () => {
+      elConsoleModal.classList.add('hidden');
+    });
+  }
+  if (elConsoleModal) {
+    elConsoleModal.addEventListener('click', (e) => {
+      if (e.target === elConsoleModal) elConsoleModal.classList.add('hidden');
+    });
+  }
 
   // ── Agency War Room Integration ─────────────────────────────────────────────
   const elWarroomModal = document.getElementById('warroomModal');

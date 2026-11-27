@@ -152,8 +152,8 @@ def get_system_info():
     
     return jsonify({
         "status": "online",
-        "app_name": "Pandora Framework",
-        "version": "v2.0.0 Mod by TAKIZAWA",
+        "app_name": "Pandora Prime",
+        "version": "v3.0.0 Prime Edition",
         "author": "TAKIZAWA",
         "os": os_name,
         "distro": distro,
@@ -617,8 +617,8 @@ def ai_agency_briefing():
 
 if __name__ == "__main__":
     print("\n" + "="*60)
-    print(" PANDORA FRAMEWORK - HTML WEB DASHBOARD SERVER")
-    print(" Mod by TAKIZAWA")
+    print(" PANDORA PRIME - WEB DASHBOARD SERVER")
+    print(" Suite de Ciberseguridad")
     print(" Serving at: http://127.0.0.1:5000")
     print("="*60 + "\n")
     app.run(host="0.0.0.0", port=5000, debug=True)
