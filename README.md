@@ -27,6 +27,7 @@
 | [Capturas](#capturas) | Panel de control, herramienta, consola y vista móvil |
 | [Novedades v3.0.0](#novedades-de-la-edicion-prime-v300) | Cambios de la edición Prime |
 | [Inicio rápido](#inicio-rapido) | Puesta en marcha en pocos comandos |
+| [Autoactualización](#autoactualizacion) | Cómo el sistema se mantiene al día |
 | [Mapa de arquitectura](#mapa-de-arquitectura) | Diagrama cliente-servidor-sistema |
 | [Mapa de flujo de ejecución (SSE)](#mapa-de-flujo-de-ejecucion-sse) | Cómo viaja la salida en tiempo real |
 | [Mapa de navegación](#mapa-de-navegacion-de-la-interfaz) | Recorrido de la interfaz |
@@ -235,6 +236,26 @@ flowchart TB
 
 ---
 
+## Autoactualización
+
+Pandora Prime se mantiene siempre al día con el repositorio oficial de forma automática. El mecanismo actúa en tres niveles:
+
+1. **Al arrancar.** El lanzador `start_dashboard.sh` ejecuta un `git pull --ff-only` antes de iniciar el servidor, de modo que cada ejecución usa la última versión.
+2. **En segundo plano.** El servidor lanza un vigilante que comprueba el remoto periódicamente (cada 30 minutos por defecto) y marca si hay una versión nueva.
+3. **Desde la interfaz.** La cabecera muestra una insignia de estado:
+   - `Actualizado` (verde): la copia está al día. Al hacer clic, fuerza una comprobación.
+   - `Actualizar (N)` (magenta pulsante): hay `N` commits nuevos. Al hacer clic, aplica la actualización en vivo (streaming SSE en el modal de consola) y ofrece recargar.
+   - `Sin git`: la copia no es un repositorio git (descarga ZIP); clónalo con `git clone` para habilitar la autoactualización.
+
+| Variable de entorno | Valor por defecto | Descripción |
+| :--- | :--- | :--- |
+| `PANDORA_AUTO_UPDATE` | `1` | Pon `0` para desactivar la autoactualización por completo. |
+| `PANDORA_UPDATE_INTERVAL` | `1800` | Segundos entre comprobaciones del vigilante en segundo plano. |
+
+Endpoints relacionados: `GET /api/update/status`, `POST /api/update/check`, `POST /api/update/apply` (ver la tabla siguiente).
+
+---
+
 ## Referencia de la API REST / SSE
 
 El backend expone los siguientes endpoints HTTP/JSON y de streaming:
@@ -252,6 +273,9 @@ El backend expone los siguientes endpoints HTTP/JSON y de streaming:
 | `POST` | `/api/ai/chat` | JSON | Consulta a una persona de IA específica. |
 | `POST` | `/api/ai/agency-briefing` | JSON | Genera el informe multi-agente del War Room. |
 | `GET` | `/api/ai/personas` | JSON | Lista las 5 personas de IA disponibles. |
+| `GET` | `/api/update/status` | JSON | Estado de actualización en caché (sin tocar la red). |
+| `POST` | `/api/update/check` | JSON | Fuerza una comprobación contra el remoto. |
+| `POST` | `/api/update/apply` | SSE | Aplica la actualización (`git pull --ff-only`) en vivo. |
 
 ---
 

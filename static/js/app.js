@@ -875,10 +875,90 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('hashchange', handleHashChange);
 
+  // ── Auto-Updater ──────────────────────────────────────────────────────────────
+  const elBtnSystemUpdate = document.getElementById('btnSystemUpdate');
+  const elUpdateIcon = document.getElementById('updateIcon');
+  const elUpdateText = document.getElementById('updateText');
+  let updateInfo = { update_available: false, is_git: null, checking: false, behind: 0 };
+
+  function renderUpdateBadge() {
+    if (!elBtnSystemUpdate) return;
+    elBtnSystemUpdate.classList.remove('available', 'checking', 'disabled');
+    if (updateInfo.checking) {
+      elBtnSystemUpdate.classList.add('checking');
+      elUpdateIcon.className = 'fa-solid fa-arrows-rotate fa-spin';
+      elUpdateText.textContent = 'Buscando...';
+    } else if (updateInfo.is_git === false) {
+      elBtnSystemUpdate.classList.add('disabled');
+      elUpdateIcon.className = 'fa-solid fa-circle-info';
+      elUpdateText.textContent = 'Sin git';
+      elBtnSystemUpdate.title = 'Esta copia no es un repositorio git; clónalo para autoactualizar.';
+    } else if (updateInfo.update_available) {
+      elBtnSystemUpdate.classList.add('available');
+      elUpdateIcon.className = 'fa-solid fa-circle-arrow-up';
+      elUpdateText.textContent = `Actualizar (${updateInfo.behind})`;
+      elBtnSystemUpdate.title = 'Hay una nueva versión disponible. Haz clic para actualizar.';
+    } else {
+      elUpdateIcon.className = 'fa-solid fa-circle-check';
+      elUpdateText.textContent = 'Actualizado';
+      elBtnSystemUpdate.title = 'Pandora Prime está al día. Haz clic para buscar actualizaciones.';
+    }
+  }
+
+  async function fetchUpdateStatus() {
+    try {
+      const res = await fetch('/api/update/status');
+      updateInfo = await res.json();
+      renderUpdateBadge();
+    } catch (e) { /* silencioso */ }
+  }
+
+  async function checkForUpdates() {
+    updateInfo.checking = true; renderUpdateBadge();
+    try {
+      const res = await fetch('/api/update/check', { method: 'POST' });
+      updateInfo = await res.json();
+    } catch (e) { /* silencioso */ }
+    renderUpdateBadge();
+  }
+
+  function applyUpdate() {
+    window.runStreamAPI('/api/update/apply', 'Actualización del Sistema', {});
+    // Tras el stream, refrescar estado y ofrecer recarga
+    setTimeout(fetchUpdateStatus, 1500);
+    const check = setInterval(() => {
+      if (elConsoleStatus && /FINALIZADO/.test(elConsoleStatus.textContent)) {
+        clearInterval(check);
+        fetchUpdateStatus();
+        setTimeout(() => {
+          if (confirm('Actualización aplicada. ¿Recargar ahora para ver los cambios?')) {
+            location.reload(true);
+          }
+        }, 400);
+      }
+    }, 800);
+    setTimeout(() => clearInterval(check), 60000);
+  }
+
+  if (elBtnSystemUpdate) {
+    elBtnSystemUpdate.addEventListener('click', async () => {
+      if (updateInfo.checking) return;
+      if (updateInfo.update_available) {
+        applyUpdate();
+      } else {
+        await checkForUpdates();
+        if (updateInfo.update_available) applyUpdate();
+      }
+    });
+  }
+
   // ── Initial Load ──────────────────────────────────────────────────────────────
   fetchSystemInfo();
   fetchCategories();
   fetchTools();
   fetchPersonas();
+  fetchUpdateStatus();
+  setTimeout(checkForUpdates, 2500);           // comprobación inicial contra el remoto
+  setInterval(fetchUpdateStatus, 120000);      // refresca el estado cada 2 min
   handleHashChange();
 });

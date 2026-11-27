@@ -24,6 +24,20 @@ if [ $? -ne 0 ]; then
     python3 -m pip install -r requirements.txt flask flask-cors --break-system-packages 2>/dev/null || pip install -r requirements.txt flask flask-cors
 fi
 
+# Auto-update: mantiene Pandora Prime siempre actualizado al arrancar
+if [ "${PANDORA_AUTO_UPDATE:-1}" != "0" ] && [ -d .git ]; then
+    echo "[INFO] Buscando actualizaciones de Pandora Prime..."
+    if git fetch --quiet origin 2>/dev/null; then
+        if git pull --ff-only 2>/dev/null; then
+            echo "[OK] Repositorio actualizado a la ultima version."
+        else
+            echo "[INFO] No se pudo hacer fast-forward (cambios locales). Continuando con la version actual."
+        fi
+    else
+        echo "[INFO] Sin conexion o sin remoto. Continuando con la version actual."
+    fi
+fi
+
 # Ensure port 5000 is free
 fuser -k 5000/tcp 2>/dev/null || pkill -f "server.py" 2>/dev/null || true
 sleep 0.5

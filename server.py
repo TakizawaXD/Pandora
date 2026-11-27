@@ -28,6 +28,102 @@ CORS(app)
 # Active execution streams storage
 active_streams = {}
 
+# ──────────────────────────────────────────────────────────────────────────────
+#  AUTO-UPDATER — mantiene Pandora Prime siempre actualizado desde el repositorio
+# ──────────────────────────────────────────────────────────────────────────────
+AUTO_UPDATE = os.environ.get("PANDORA_AUTO_UPDATE", "1").lower() not in ("0", "false", "no", "off")
+AUTO_UPDATE_INTERVAL = int(os.environ.get("PANDORA_UPDATE_INTERVAL", "1800"))  # segundos
+
+update_state = {
+    "is_git": None,
+    "checking": False,
+    "update_available": False,
+    "local": None,
+    "remote": None,
+    "behind": 0,
+    "branch": None,
+    "last_checked": None,
+    "last_result": None,
+    "auto_update": AUTO_UPDATE,
+    "error": None,
+}
+_watcher_started = False
+
+
+def _run_git(args, timeout=90):
+    """Ejecuta un comando git dentro del repositorio del proyecto."""
+    try:
+        res = subprocess.run(
+            ["git", *args],
+            cwd=str(BASE_DIR),
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        return res.returncode, ((res.stdout or "") + (res.stderr or "")).strip()
+    except Exception as exc:  # git ausente, timeout, etc.
+        return 1, str(exc)
+
+
+def check_for_updates():
+    """Compara la copia local con el remoto y actualiza update_state."""
+    update_state["checking"] = True
+    try:
+        code, _ = _run_git(["rev-parse", "--is-inside-work-tree"])
+        if code != 0:
+            update_state.update({"is_git": False, "error": "No es un repositorio git (descarga ZIP)."})
+            return update_state
+        update_state["is_git"] = True
+
+        _run_git(["fetch", "--quiet", "origin"])
+
+        _, branch = _run_git(["rev-parse", "--abbrev-ref", "HEAD"])
+        _, local = _run_git(["rev-parse", "HEAD"])
+        code_u, remote = _run_git(["rev-parse", "@{u}"])
+
+        behind = 0
+        if code_u == 0:
+            c, cnt = _run_git(["rev-list", "--count", "HEAD..@{u}"])
+            if c == 0:
+                try:
+                    behind = int(cnt.strip())
+                except ValueError:
+                    behind = 0
+
+        update_state.update({
+            "branch": branch.strip() or None,
+            "local": local.strip()[:7] or None,
+            "remote": remote.strip()[:7] if code_u == 0 else None,
+            "behind": behind,
+            "update_available": behind > 0,
+            "last_checked": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "error": None if code_u == 0 else "Sin rama de seguimiento remota.",
+        })
+    except Exception as exc:
+        update_state["error"] = str(exc)
+    finally:
+        update_state["checking"] = False
+    return update_state
+
+
+def _update_watcher():
+    """Hilo en segundo plano: revisa actualizaciones periódicamente."""
+    while True:
+        try:
+            check_for_updates()
+        except Exception:
+            pass
+        time.sleep(max(60, AUTO_UPDATE_INTERVAL))
+
+
+def start_update_watcher():
+    global _watcher_started
+    if _watcher_started or not AUTO_UPDATE:
+        return
+    _watcher_started = True
+    threading.Thread(target=_update_watcher, daemon=True).start()
+
+
 def slugify(text):
     return text.lower().replace(" ", "_").replace("(", "").replace(")", "").replace("/", "_").replace("-", "_")
 
@@ -615,10 +711,47 @@ def ai_agency_briefing():
 
     return jsonify(agency_report)
 
+# ──────────────────────────────────────────────────────────────────────────────
+#  AUTO-UPDATER — endpoints
+# ──────────────────────────────────────────────────────────────────────────────
+@app.route("/api/update/status", methods=["GET"])
+def api_update_status():
+    """Devuelve el último estado conocido de actualización (sin tocar la red)."""
+    return jsonify(update_state)
+
+
+@app.route("/api/update/check", methods=["GET", "POST"])
+def api_update_check():
+    """Fuerza una comprobación de actualizaciones contra el remoto."""
+    return jsonify(check_for_updates())
+
+
+@app.route("/api/update/apply", methods=["POST"])
+def api_update_apply():
+    """Aplica la actualización (git pull --ff-only) transmitiendo la salida en vivo."""
+    code, _ = _run_git(["rev-parse", "--is-inside-work-tree"])
+    if code != 0:
+        return jsonify({"error": "Esta copia no es un repositorio git. Clónalo con 'git clone' para poder autoactualizar."}), 400
+
+    cmd = (
+        "echo [PANDORA PRIME] Buscando actualizaciones... && "
+        "git fetch origin && "
+        "git pull --ff-only && "
+        "echo [PANDORA PRIME] Actualizacion completada. Recarga la pagina para aplicar los cambios."
+    )
+    session_id = f"selfupdate_{int(time.time())}"
+    return run_command_stream(cmd, session_id)
+
+
+# Arranca el vigilante de actualizaciones y hace una comprobación inicial
+if AUTO_UPDATE:
+    start_update_watcher()
+
 if __name__ == "__main__":
     print("\n" + "="*60)
     print(" PANDORA PRIME - WEB DASHBOARD SERVER")
     print(" Suite de Ciberseguridad")
+    print(" Auto-actualizacion: " + ("ACTIVADA" if AUTO_UPDATE else "desactivada"))
     print(" Serving at: http://127.0.0.1:5000")
     print("="*60 + "\n")
     app.run(host="0.0.0.0", port=5000, debug=True)

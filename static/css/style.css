@@ -1677,3 +1677,54 @@ body::before {
   .brand-info h1 { font-size: 0.95rem; }
   .tool-actions .btn { flex: 1 1 100%; }
 }
+
+/* ── PANDORA PRIME — Auto-Updater badge ──────────────────────────────────────── */
+.update-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-green);
+  background: rgba(0, 245, 155, 0.1);
+  border: 1px solid rgba(0, 245, 155, 0.3);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.update-badge:hover { background: rgba(0, 245, 155, 0.18); }
+
+.update-badge.checking {
+  color: var(--color-cyan);
+  background: rgba(0, 243, 255, 0.1);
+  border-color: rgba(0, 243, 255, 0.3);
+}
+
+.update-badge.available {
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-magenta), var(--color-violet));
+  border-color: transparent;
+  box-shadow: 0 0 14px rgba(255, 0, 127, 0.5);
+  animation: update-pulse 1.8s infinite;
+}
+@keyframes update-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 127, 0.4); }
+  50% { box-shadow: 0 0 22px rgba(255, 0, 127, 0.8); }
+}
+
+.update-badge.disabled {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-color);
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  /* En móvil deja solo el icono para ahorrar espacio */
+  .update-badge { padding: 0.4rem 0.5rem; }
+  .update-badge #updateText { display: none; }
+  .update-badge.available #updateText { display: inline; }
+}
